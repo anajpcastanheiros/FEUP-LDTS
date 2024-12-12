@@ -1,5 +1,8 @@
 package Components.Player;
 
+import Components.Player.States.PlayerState;
+import Components.Player.States.RegularState;
+
 public class Player {
     private final String name;
     private PlayerState state;

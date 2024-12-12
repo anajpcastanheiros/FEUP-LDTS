@@ -1,4 +1,6 @@
-package Components.Player;
+package Components.Player.States;
+
+import Components.Player.Player;
 
 public interface PlayerState {
     void rollDice(Player player);

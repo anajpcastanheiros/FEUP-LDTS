@@ -1,6 +1,7 @@
-package Components.Player;
+package Components.Player.Commands;
 
 import Components.CLI.Command;
+import Components.Player.Player;
 
 public class BuyPropertyCommand implements Command {
     private Player player;

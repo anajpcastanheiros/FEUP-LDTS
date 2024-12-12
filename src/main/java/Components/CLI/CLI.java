@@ -1,7 +1,7 @@
 package Components.CLI;
 import Components.*;
-import Components.Player.BuyHouseCommand;
-import Components.Player.BuyPropertyCommand;
+import Components.Player.Commands.BuyHouseCommand;
+import Components.Player.Commands.BuyPropertyCommand;
 import Components.Player.Player;
 import com.googlecode.lanterna.screen.Screen;
 
@@ -39,23 +39,20 @@ public class CLI {
                 switch (command.toLowerCase()) {
                     case "quit":
                         display.showMessage("Exiting the game...", 1, 4);
-                        return; // Exit the game
+                        return;
 
                     case "buy -property":
                         display.showMessage("Buying property...", 1, 4);
-                        // Call the relevant method for buying property
                         processInput("buy -property");
                         break;
 
                     case "roll":
                         display.showMessage("Rolling the dice...", 1, 4);
-                        // Call the relevant method for rolling dice
                         processInput("roll");
                         break;
 
                     case "buy -house":
                         display.showMessage("Buying house...", 1, 4);
-                        // Call the relevant method for buying a house
                         processInput("buy -house");
                         break;
 
