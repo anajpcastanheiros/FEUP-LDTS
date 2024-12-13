@@ -1,15 +1,12 @@
 package Model;
 
-import Controller.States.InJailState;
-import Controller.States.PlayerState;
+import Controller.PlayerController;
 
-import java.io.IOException;
 import java.util.List;
-import java.util.Objects;
 
 public class Player {
     private final String name;
-    private PlayerState state;
+    private boolean jail = false;
     public int position;
     private Dice dice;
     private List<Property> Properties;
@@ -17,43 +14,43 @@ public class Player {
     public Player(String name, Dice dice) {
         this.name = name;
         this.dice = dice;
-        this.state = new InJailState(); // Default state is RegularState
     }
 
     public String getName() {
         return this.name;
     }
 
-    public void setState(PlayerState state) {
-        this.state = state;
+    public void setState(boolean jail) {
+        this.jail = jail;
     }
 
-    public void rollDice() throws IOException, InterruptedException {
-        state.rollDice(this, dice);
+    public void rollDice() throws InterruptedException {
+        PlayerController.rollDice(this, dice);
     }
 
     public void buyProperty() {
-        state.buyProperty(this, position);
+        PlayerController.buyProperty(this, position);
     }
 
     public String buyPropertyDescription(){
-        if (Objects.equals(state, new InJailState())) return "You cannot buy a property because you are in Jail";
+        if (jail) return "You cannot buy a property because you are in Jail";
         else return "Bought Property";
     }
 
     public void buyHouse() {
-        state.buyHouse(this);
+        PlayerController.buyHouse(this);
     }
 
     public String buyHouseDescription(){
-        if (Objects.equals(state, new InJailState())) return "You cannot buy a house because you are in Jail";
+        if (jail) return "You cannot buy a house because you are in Jail";
         else return "Bought House";
     }
 
-    public void getState() {
+    public boolean getState() {
+        return this.jail;
     }
 
     public String getStateDescription(){
-        return state.getStateDescription();
+        return PlayerController.getStateDescription();
     }
 }

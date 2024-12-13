@@ -1,6 +1,6 @@
 package Model;
 
-public class Step {
+public class Cell {
     public String name;
     protected float price;
     protected int step;
