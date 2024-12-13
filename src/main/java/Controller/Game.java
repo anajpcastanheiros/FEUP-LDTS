@@ -1,7 +1,10 @@
-import Components.*;
-import Components.CLI.CLI;
-import Components.CLI.CommandLogger;
-import Components.Player.Player;
+package Controller;
+
+import Controller.Commands.CommandLogger;
+import Model.Player;
+import Model.Dice;
+import View.Board;
+import View.Display;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
@@ -23,6 +26,7 @@ public class Game {
     private Board board;
     private Display display;
     private CLI cli;
+    private Dice dice;
 
     public Game() {
         try {
@@ -39,9 +43,9 @@ public class Game {
 
             // Initialize Display for CLI
             display = new Display(screen, BOARD_WIDTH + 1, 0, CLI_WIDTH - 2, HEIGHT - 2);
-
+            dice = new Dice(display);
             // Initialize the CLI with relevant components
-            Player player = new Player("Joe"); // Replace with your actual player initialization
+            Player player = new Player("Joe", dice); // Replace with your actual player initialization
             CommandLogger logger = new CommandLogger(); // Replace with your actual logger initialization
             cli = new CLI(player, logger, display, screen); // Pass the screen to the CLI
 

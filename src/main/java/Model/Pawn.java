@@ -1,4 +1,4 @@
-package Components;
+package Model;
 import com.googlecode.lanterna.TextColor;
 import java.util.List;
 

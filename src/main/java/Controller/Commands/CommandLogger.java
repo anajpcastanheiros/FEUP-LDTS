@@ -1,6 +1,6 @@
-package Components.CLI;
+package Controller.Commands;
 
-import Components.Display;
+import View.Display;
 
 import java.io.IOException;
 import java.util.ArrayList;

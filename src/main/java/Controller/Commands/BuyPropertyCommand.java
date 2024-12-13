@@ -1,7 +1,6 @@
-package Components.Player.Commands;
+package Controller.Commands;
 
-import Components.CLI.Command;
-import Components.Player.Player;
+import Model.Player;
 
 public class BuyPropertyCommand implements Command {
     private Player player;
@@ -15,6 +14,6 @@ public class BuyPropertyCommand implements Command {
     }
 
     public String getDescription() {
-        return player.getName() + " executed: BuyProperty";
+        return player.buyPropertyDescription();
     }
 }

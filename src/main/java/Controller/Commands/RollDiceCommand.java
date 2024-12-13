@@ -1,6 +1,8 @@
-package Components.CLI;
+package Controller.Commands;
 
-import Components.Player.Player;
+import Model.Player;
+
+import java.io.IOException;
 
 public class RollDiceCommand implements Command {
     private Player player;
@@ -9,11 +11,11 @@ public class RollDiceCommand implements Command {
         this.player = player;
     }
 
-    public void execute() {
+    public void execute() throws IOException, InterruptedException {
         player.rollDice();
     }
 
     public String getDescription() {
-        return player.getName() + " executed: RollDice";
+        return "executed: RollDice";
     }
 }

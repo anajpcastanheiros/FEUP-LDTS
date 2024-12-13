@@ -1,4 +1,4 @@
-package Components;
+package View;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -44,7 +44,7 @@ public class Display {
         textGraphics.putString(x + width - 1, y + height - 1, " ");
     }
 
-    public void showMessage(String message, int relativeX, int relativeY) throws IOException {
+    public void showMessage(String message, int relativeX, int relativeY) {
         TextGraphics textGraphics = screen.newTextGraphics();
 
         // Ensure the message fits within the display region
@@ -93,7 +93,7 @@ public class Display {
                 // Redisplay the cleared input line
                 showMessage("Input: ", inputColumnStart, inputRow);
 
-                return command; // Pass the command back to the Game class
+                return command; // Pass the command back to the Controller.Game class
             }
 
         screen.refresh(); // Refresh the screen to update the display

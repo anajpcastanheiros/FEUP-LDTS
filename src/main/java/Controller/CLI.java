@@ -1,8 +1,7 @@
-package Components.CLI;
-import Components.*;
-import Components.Player.Commands.BuyHouseCommand;
-import Components.Player.Commands.BuyPropertyCommand;
-import Components.Player.Player;
+package Controller;
+import Controller.Commands.*;
+import Model.Player;
+import View.Display;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
@@ -25,11 +24,10 @@ public class CLI {
         commands.put("buy -property", new BuyPropertyCommand(player));
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player));
+        commands.put("player -state", new GetPlayerStateCommand(player));
     }
 
     public void run() throws IOException {
-        //Podemos dar display no display ou aqui
-        //display.showMessage("Commands: buy property, (r)oll dice, (h)uy house, (q)uit", 0, 0);
 
         while (true) {
             String command = display.getInput(screen); // Use the screen instance
@@ -42,18 +40,19 @@ public class CLI {
                         return;
 
                     case "buy -property":
-                        display.showMessage("Buying property...", 1, 4);
                         processInput("buy -property");
                         break;
 
                     case "roll":
-                        display.showMessage("Rolling the dice...", 1, 4);
                         processInput("roll");
                         break;
 
                     case "buy -house":
-                        display.showMessage("Buying house...", 1, 4);
                         processInput("buy -house");
+                        break;
+
+                    case "player -state":
+                        processInput("player -state");
                         break;
 
                     case "commands":
@@ -72,7 +71,6 @@ public class CLI {
                         break;
                 }
             } catch (Exception e) {
-                e.printStackTrace(); // Log the stack trace to the console
                 display.showMessage("An error occurred: " + e.getMessage(), 1, 4);
             }
 
@@ -83,15 +81,15 @@ public class CLI {
     }
 
 
-    private void processInput(String input) throws IOException {
+    private void processInput(String input) throws InterruptedException, IOException {
         Command command = commands.get(input);
 
         if (command != null) {
             command.execute();           // Execute the command
             logger.logCommand(command);
+            display.showMessage(command.getDescription(), 1, 4);
         } else {
-            display.showMessage("Invalid command. Try again.", 0, 2);
+            display.showMessage("Invalid command. Try again.", 1, 4);
         }
     }
 }
-

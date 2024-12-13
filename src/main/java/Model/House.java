@@ -1,8 +1,8 @@
-package Components;
-import com.googlecode.lanterna.TextColor;
+package Model;
+
 import java.util.List;
 
-public class House extends Step{
+public class House extends Step {
     protected int x,y;
     protected float coeff;
 

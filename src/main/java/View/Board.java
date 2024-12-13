@@ -1,9 +1,8 @@
-package Components;
+package View;
 
-import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.TerminalPosition;
+
 import java.io.IOException;
 import java.util.List;
 
