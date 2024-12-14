@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import static Controller.TurnController.diceRolled;
+
 public class CLI {
     private final CommandLogger logger;
     private final Display display;
@@ -40,16 +42,21 @@ public class CLI {
                         return;
 
                     case "buy -property":
-                        processInput("buy -property");
-                        break;
+                        if (diceRolled) {
+                            processInput("buy -property");
+                            break;
+                        }
 
                     case "roll":
                         processInput("roll");
+                        diceRolled = true;
                         break;
 
                     case "buy -house":
-                        processInput("buy -house");
-                        break;
+                        if (diceRolled) {
+                            processInput("buy -house");
+                            break;
+                        }
 
                     case "player -state":
                         processInput("player -state");
