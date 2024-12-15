@@ -52,7 +52,6 @@ public class Game {
             // Initialize View
             view = new InitializerView(display, board, screen);
 
-
             // Initialize the singleton classes
             diceCTRL = new DiceController(display);
             propCTRL = new PropertyController();
