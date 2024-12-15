@@ -27,6 +27,7 @@ public class Display {
 
         for (int i = x; i < x + width; i++) {
             textGraphics.putString(i, y, "_");
+            textGraphics.putString(i, y + 13, "-");
             textGraphics.putString(i, y + height - 1, "-");
         }
 
@@ -41,7 +42,7 @@ public class Display {
         textGraphics.putString(x + width - 1, y + height - 1, " ");
     }
 
-    public void showMessage(String message, int relativeX, int relativeY) {
+    public void showMessage(String message, int relativeX, int relativeY) throws IOException {
         TextGraphics textGraphics = screen.newTextGraphics();
 
         if (relativeX >= 0 && relativeX < width - 2 && relativeY >= 0 && relativeY < height - 2) {
@@ -49,16 +50,18 @@ public class Display {
             String trimmedMessage = message.substring(0, maxMessageLength);
             textGraphics.putString(x + 1 + relativeX, y + 1 + relativeY, trimmedMessage);
         }
+        screen.refresh();
     }
 
     public String getInput(Screen screen) throws IOException {
         StringBuilder inputBuffer = new StringBuilder();
-        String commandsMessage = "Run 'commands' to list available commands";
-        showMessage(commandsMessage, 1, 14);
 
         int inputRow = 15;
         int inputColumnStart = 1;
         int maxInputWidth = 50;
+
+        showMessage("Run 'commands' to list available commands", 1, 14);
+        showMessage("Input: ", inputColumnStart, inputRow);
 
         while (true) {
             KeyStroke keyStroke = screen.readInput(); // Read key input

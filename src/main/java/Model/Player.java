@@ -9,7 +9,7 @@ public class Player {
     private final String name;
     private boolean jail = false;
     public int position;
-    private DiceController diceCTRL;
+    private final DiceController diceCTRL;
     private List<Property> Properties;
 
     public Player(String name, DiceController diceCTRL) {
@@ -17,13 +17,7 @@ public class Player {
         this.diceCTRL = diceCTRL;
     }
 
-    public String getName() {
-        return this.name;
-    }
 
-    public void setState(boolean jail) {
-        this.jail = jail;
-    }
 
     public void rollDice() {
         PlayerController.rollDice(this, diceCTRL);
@@ -33,10 +27,7 @@ public class Player {
         PlayerController.buyProperty(this, position);
     }
 
-    public String buyPropertyDescription(){
-        if (jail) return "You cannot buy a property because you are in Jail";
-        else return "Bought Property";
-    }
+
 
     public void buyHouse() {
         PlayerController.buyHouse(this);
@@ -47,11 +38,26 @@ public class Player {
         else return "Bought House";
     }
 
-    public boolean getState() {
-        return this.jail;
+    public String buyPropertyDescription(){
+        if (jail) return "You cannot buy a property because you are in Jail";
+        else return "Bought Property";
     }
 
     public String getStateDescription(){
         return PlayerController.getStateDescription();
+    }
+
+
+
+    public String getName() {
+        return this.name;
+    }
+
+    public boolean getState() {
+        return this.jail;
+    }
+
+    public void setState(boolean jail) {
+        this.jail = jail;
     }
 }

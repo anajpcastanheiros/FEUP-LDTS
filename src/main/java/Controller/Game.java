@@ -31,6 +31,7 @@ public class Game {
 
     private DiceController diceCTRL;
     private PropertyController propCTRL;
+    private TurnController turnCTRL;
 
     public Game() {
         try {
@@ -56,13 +57,7 @@ public class Game {
             diceCTRL = new DiceController(display);
             propCTRL = new PropertyController();
 
-            //Implemementar logica para criar numero de jogadores e adicionar a lista
-
-            Player player = new Player("Joe", diceCTRL); // Replace with your actual player initialization
-            CommandLogger logger = new CommandLogger(); // Replace with your actual logger initialization
-
-            // cli tem de ser initializado na classe turno para a rotaçao de jogadores
-            cli = new CLI(player, logger, display, screen);
+            turnCTRL = new TurnController(display, diceCTRL, screen);
 
 
         } catch (IOException e) {
@@ -75,7 +70,7 @@ public class Game {
     public void run() {
         try {
             view.draw();
-            cli.run();
+            turnCTRL.run();
             screen.refresh();
 
         } catch (IOException e) {

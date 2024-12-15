@@ -8,19 +8,20 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import static Controller.TurnController.diceRolled;
+
 public class CLI {
-    private final CommandLogger logger; // = new CommandLogger()
-    //CommandLogger logger"[i]" = new CommandLogger();
+    private final CommandLogger logger = new CommandLogger();
     private final Display display;
     private final Map<String, Command> commands;
     private final Screen screen;
+    private final Player player;
 
-    public CLI(Player player, CommandLogger logger, Display display, Screen screen) {
-        this.logger = logger;
+    public CLI(Player player, Display display, Screen screen) {
         this.display = display;
         this.screen = screen; // Initialize the screen field
+        this.player = player;
 
-        // Map commands to their actions
         this.commands = new HashMap<>();
         commands.put("buy -property", new BuyPropertyCommand(player));
         commands.put("roll", new RollDiceCommand(player));
@@ -30,6 +31,8 @@ public class CLI {
 
     public void run() throws IOException {
 
+        display.showMessage("Turn: "+ player.getName(), 1, 18);
+
         while (true) {
             String command = display.getInput(screen); // Use the screen instance
 
@@ -37,47 +40,57 @@ public class CLI {
             try {
                 switch (command.toLowerCase()) {
                     case "quit":
-                        display.showMessage("Exiting the game...", 1, 17);
+                        display.showMessage("Exiting the game...", 1, 18);
                         return;
 
-                    case "buy -property":
-                        //if (rolledDice)
-                        processInput("buy -property");
+                    case "turn -end":
+                        display.showMessage("Turn ended", 1, 18);
+                        return;
+
+                    case "turn -check":
+                        display.showMessage("Turn: "+ player.getName(), 1, 18);
                         break;
+
+
+                    case "buy -property":
+                        if (diceRolled) {
+                            processInput("buy -property");
+                            break;
+                        }
 
                     case "roll":
                         processInput("roll");
-                        //Turncontroller.diceRolled = True;
+                        diceRolled = true;
                         break;
 
                     case "buy -house":
-                        processInput("buy -house");
-                        break;
+                        if (diceRolled) {
+                            processInput("buy -house");
+                            break;
+                        }
 
                     case "player -state":
                         processInput("player -state");
                         break;
 
                     case "commands":
-                        display.showMessage("Commands:", 1, 17);
-                        display.showMessage("buy -property              buys current ", 1, 18);
-                        display.showMessage("                           property",1,19);
-                        display.showMessage("roll                       rolls the dice", 1, 20);
-                        display.showMessage("buy -house<n>, <name>      buys n houses", 1, 21);
-                        display.showMessage("                           for the selected ",1,22);
-                        display.showMessage("                           property", 1,23);
-                        display.showMessage("quit                       quits game", 1, 24);
+                        display.showMessage("Commands:", 1, 18);
+                        display.showMessage("buy -property              buys current ", 1, 19);
+                        display.showMessage("                           property",1,20);
+                        display.showMessage("roll                       rolls the dice", 1, 21);
+                        display.showMessage("buy -house<n>, <name>      buys n houses", 1, 22);
+                        display.showMessage("                           for the selected ",1,23);
+                        display.showMessage("                           property", 1,24);
+                        display.showMessage("quit                       quits game", 1, 25);
                         break;
 
                     default:
-                        display.showMessage("Unknown command: " + command, 1, 17);
+                        display.showMessage("Unknown command: " + command, 1, 18);
                         break;
                 }
             } catch (Exception e) {
-                display.showMessage("An error occurred: " + e.getMessage(), 1, 17);
+                display.showMessage("An error occurred: " + e.getMessage(), 1, 18);
             }
-
-
             screen.refresh(); // Refresh the screen
         }
 
@@ -90,9 +103,9 @@ public class CLI {
         if (command != null) {
             command.execute();           // Execute the command
             logger.logCommand(command);
-            display.showMessage(command.getDescription(), 1, 17);
+            display.showMessage(command.getDescription(), 1, 18);
         } else {
-            display.showMessage("Invalid command. Try again.", 1, 17);
+            display.showMessage("Invalid command. Try again.", 1, 18);
         }
     }
 }
