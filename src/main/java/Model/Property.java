@@ -9,6 +9,7 @@ public class Property extends Cell{
     private int houseNumber;
 
     Property(String name, int price, int rent, int housePrice){
+        super();
         this.name = name;
         this.price = price;
         this.rent = rent;
@@ -33,5 +34,10 @@ public class Property extends Cell{
 
     public void setHouseNumber(int houseNumber) {
         this.houseNumber = houseNumber;
+    }
+
+    @Override
+    public String getDescription() {
+        return "";
     }
 }

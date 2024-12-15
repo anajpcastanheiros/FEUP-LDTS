@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import static Controller.TurnController.diceRolled;
 
 public class CLI {
     private final CommandLogger logger = new CommandLogger();
@@ -17,11 +16,14 @@ public class CLI {
     private final Screen screen;
     private final Player player;
 
-    public CLI(Player player, Display display, Screen screen) {
+    private boolean diceRolled = false;
+
+    public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
         this.display = display;
         this.screen = screen; // Initialize the screen field
         this.player = player;
 
+        //Initialize all the commands
         this.commands = new HashMap<>();
         commands.put("buy -property", new BuyPropertyCommand(player));
         commands.put("roll", new RollDiceCommand(player));
@@ -51,12 +53,13 @@ public class CLI {
                         display.showMessage("Turn: "+ player.getName(), 1, 18);
                         break;
 
-
                     case "buy -property":
                         if (diceRolled) {
                             processInput("buy -property");
-                            break;
+                        } else {
+                            display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         }
+                        break;
 
                     case "roll":
                         processInput("roll");
@@ -66,8 +69,10 @@ public class CLI {
                     case "buy -house":
                         if (diceRolled) {
                             processInput("buy -house");
-                            break;
+                        } else {
+                            display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         }
+                        break;
 
                     case "player -state":
                         processInput("player -state");
@@ -82,6 +87,10 @@ public class CLI {
                         display.showMessage("                           for the selected ",1,23);
                         display.showMessage("                           property", 1,24);
                         display.showMessage("quit                       quits game", 1, 25);
+                        break;
+
+                    case "player -log":
+                        logger.displayLog(display, 1, 18);
                         break;
 
                     default:

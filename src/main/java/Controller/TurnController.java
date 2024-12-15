@@ -15,22 +15,25 @@ public class TurnController {
     private final DiceController diceController;
     private final Screen screen;
 
+    private CellManager cellCTRL;
+
     List<Player> playerList = new ArrayList<>();
     Map<Player, CLI> playerCliMap = new HashMap<>();
 
     public boolean turn = true;
-    public static boolean diceRolled = false;
 
-    TurnController(Display display, DiceController diceController, Screen screen){
+    TurnController(Display display, Screen screen, DiceController diceController, PropertyController propController, CellManager cellController){
         this.display = display;
         this.diceController = diceController;
         this.screen = screen;
+
+        this.cellCTRL = cellController;
     }
 
     void initTurns(){
         for (int i = 1; i < 5; i++) {
-            Player player = new Player("player" + i, diceController);
-            CLI cli = new CLI(player, display, screen);
+            Player player = new Player("player" + i);
+            CLI cli = new CLI(player, display, screen, cellCTRL);
             playerList.add(player);
             playerCliMap.put(player, cli);
         }
@@ -47,8 +50,6 @@ public class TurnController {
                 Player player = playerList.get(i);
                 CLI cli = playerCliMap.get(player);
 
-                diceRolled = false;
-
                 cli.run();
 
                 if (!turn){
@@ -57,12 +58,13 @@ public class TurnController {
 
                 System.out.println(player.getName() + "'s turn is completed.");
 
-                /*
-                if (some condition){
+
+                if (player.getBankrupt()){
                     playing = false; // End game loop
+                    playerList.remove(i);
+                    playerCliMap.remove(player);
                     break;
                 }
-                 */
 
             }
         }

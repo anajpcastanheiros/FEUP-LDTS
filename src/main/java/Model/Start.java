@@ -3,7 +3,7 @@ package Model;
 // Concrete subclasses
 class Start extends Cell {
     public Start() {
-        super("Start");
+        super();
     }
 
     @Override

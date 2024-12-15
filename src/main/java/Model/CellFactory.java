@@ -1,8 +1,7 @@
 package Model;
 
-// Factory class
-class CellFactory {
-    public static Cell createCell(String type) {
+public class CellFactory {
+    public Cell createCell(String type, String name, int price, int rent, int housePrice) {
         switch (type) {
             case "Start":
                 return new Start();
@@ -12,6 +11,8 @@ class CellFactory {
                 return new GoToJail();
             case "ParkingSpot":
                 return new ParkingSpot();
+            case "Property":
+                return new Property(name, price, rent, housePrice);
             default:
                 throw new IllegalArgumentException("Unknown cell type: " + type);
         }

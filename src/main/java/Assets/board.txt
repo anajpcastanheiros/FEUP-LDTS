@@ -7,7 +7,7 @@
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHPARISHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
+|HHHHHHHParkingHHHHHHH|HHHHHHCordoariaHHHHHH|HHHHHHHClérigosHHHHHH|HHHHHHHBoavistaHHHHHH|HHHHHHGo to JailHHHHH|
 |---------------------+-----------------------------------------------------------------+---------------------|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::::::::::::::::::::::::--:::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
@@ -17,7 +17,7 @@
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::*%%%%%***++#%%=:+-::::::-++-::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::+#%%%%%*+**###+++:::::::::=++-::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::=*%##%#*+--:::::+::::::::::++*=-=::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::=-::::::::-%##=:-=:::::-+-+::::::::-=:-===::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
+|HHHHHHCedofeitaHHHHHH|:::::::::::=-::::::::-%##=:-=:::::-+-+::::::::-=:-===::::::::::::|HHHHHFoz do DouroHHHH|
 |---------------------|::::::::::*-+:::::::-##%+=-::=+:::*::--:::::*%:---++-=:::::::::::|---------------------|
 |HHHHHHHHHHHHHHHHHHHHH|:::::-=+=-::-+++=:::-*%#=::::::---=:=+---+%%%%%-====+*+::::::::::|HHHHHHHHHHHHHHHHHHHHH|  
 |HHHHHHHHHHHHHHHHHHHHH|:::::-++-::---%%%%%#*=:=-::-::+-::-::+%%%%%%%%%#*::::-++=::::::::|HHHHHHHHHHHHHHHHHHHHH|
@@ -27,7 +27,7 @@
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::::+%%%%%#:::-:::*::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::-%%%%%%-:::=:::#::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::+%%%%%%=::::-::+%-:::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::-%%%%%%%+*-::*=:-#%%+::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
+|HHHHHHCampanhãHHHHHHH|::::::::::::::::::-%%%%%%%+*-::*=:-#%%+::::::::::::::::::::::::::|HHHLeça da PalmeiraHH|
 |---------------------|::::::::::::::::::=+*##++++++++++++++#+::::::::::::::::::::::::::|---------------------|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::**+++++++++*+++++++*-:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::#++++++++++**++++++++*:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
@@ -37,7 +37,7 @@
 |HHHHHHHHHHHHHHHHHHHHH|::::::::::::::=#%+++*#-:::::::::*+++++=::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::-#%*=::::::::::::*%%*%%%%%*-::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
+|HHHHHMassarelosHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHViana do CasteloHH|
 |---------------------+-----------------------------------------------------------------+---------------------|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
@@ -47,8 +47,5 @@
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
 |HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHAsprelaHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
+|HHHHHHHHJailHHHHHHHHH|HHHHHSra. da HoraHHHH|HHHHHHHHAntasHHHHHHHH|HHHHHHHAsprelaHHHHHHH|HHHHHHHHStartHHHHHHHH|
  -------------------------------------------------------------------------------------------------------------
-
-
-

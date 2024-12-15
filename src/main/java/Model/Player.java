@@ -1,26 +1,30 @@
 package Model;
 
+import Controller.CellManager;
 import Controller.DiceController;
 import Controller.PlayerController;
+import Controller.PropertyController;
 
 import java.util.List;
 
 public class Player {
     private final String name;
-    private boolean jail = false;
     public int position;
-    private final DiceController diceCTRL;
+
+
     private List<Property> Properties;
 
-    public Player(String name, DiceController diceCTRL) {
+    private boolean bankrupt = false;
+    private boolean jail = false;
+
+    public Player(String name) {
         this.name = name;
-        this.diceCTRL = diceCTRL;
     }
 
 
 
     public void rollDice() {
-        PlayerController.rollDice(this, diceCTRL);
+        PlayerController.rollDice(this);
     }
 
     public void buyProperty() {
@@ -59,5 +63,13 @@ public class Player {
 
     public void setState(boolean jail) {
         this.jail = jail;
+    }
+
+    public boolean getBankrupt(){
+        return this.bankrupt;
+    }
+
+    public void setBankrupt(boolean bankrupt){
+        this.bankrupt = bankrupt;
     }
 }

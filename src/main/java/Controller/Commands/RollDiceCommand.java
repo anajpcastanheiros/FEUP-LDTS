@@ -11,7 +11,7 @@ public class RollDiceCommand implements Command {
         this.player = player;
     }
 
-    public void execute() throws IOException, InterruptedException {
+    public void execute() {
         player.rollDice();
     }
 

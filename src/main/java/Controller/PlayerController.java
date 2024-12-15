@@ -8,12 +8,12 @@ public class PlayerController {
     private static int consecutiveRolls = 0;
     private static int consecutiveDoubles = 0;
 
-    public static void rollDice(Player player, DiceController dice) {
+    public static void rollDice(Player player) {
 
         if (player.getState()){
             if (consecutiveRolls != 3){
-                dice.rollDices();
-                if (dice.doubles) {
+                DiceController.rollDices();
+                if (DiceController.doubles) {
                     consecutiveDoubles++;
                     if (consecutiveDoubles == 3) {
                         player.setState(false);

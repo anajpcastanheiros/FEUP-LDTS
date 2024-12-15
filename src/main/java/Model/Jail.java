@@ -2,7 +2,7 @@ package Model;
 
 class Jail extends Cell {
     public Jail() {
-        super("Jail");
+        super();
     }
 
     @Override

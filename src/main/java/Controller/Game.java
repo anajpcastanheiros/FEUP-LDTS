@@ -32,6 +32,7 @@ public class Game {
     private DiceController diceCTRL;
     private PropertyController propCTRL;
     private TurnController turnCTRL;
+    private CellManager cellCTRL;
 
     public Game() {
         try {
@@ -55,8 +56,9 @@ public class Game {
             // Initialize the singleton classes
             diceCTRL = new DiceController(display);
             propCTRL = new PropertyController();
+            cellCTRL = new CellManager();
 
-            turnCTRL = new TurnController(display, diceCTRL, screen);
+            turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
 
 
         } catch (IOException e) {
@@ -69,6 +71,7 @@ public class Game {
     public void run() {
         try {
             view.draw();
+            cellCTRL.initCells();
             turnCTRL.run();
             screen.refresh();
 

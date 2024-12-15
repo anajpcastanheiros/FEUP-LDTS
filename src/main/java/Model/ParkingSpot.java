@@ -2,7 +2,7 @@ package Model;
 
 class ParkingSpot extends Cell {
     public ParkingSpot() {
-        super("Parking Spot");
+        super();
     }
 
     @Override

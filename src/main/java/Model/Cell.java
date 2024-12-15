@@ -1,17 +1,26 @@
 package Model;
 
-// Abstract Cell class
-abstract class Cell {
-    private String name;
+import java.util.HashMap;
+import java.util.Map;
 
-    public Cell(String name) {
-        this.name = name;
+public abstract class Cell {
+    Map<Cell, Player> cells;
+
+    // Constructor to initialize the Map
+    public Cell() {
+        cells = new HashMap<>();
     }
 
-    public String getName() {
-        return name;
+    // Add a cell with an associated player
+    public void addCell(Cell cell, Player player) {
+        cells.put(cell, player);
     }
 
+    // Getter for cells
+    public Map<Cell, Player> getCells() {
+        return cells;
+    }
+
+    // Abstract method for description
     public abstract String getDescription();
 }
-
