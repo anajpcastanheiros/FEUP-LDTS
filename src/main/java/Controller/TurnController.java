@@ -14,12 +14,14 @@ public class TurnController {
     public boolean turn = true;
     public static boolean diceRolled = false;
 
-    TurnController(){
-
+    TurnController(Display display, DiceController diceController, Screen screen){
+        this.display = display;
+        this.diceController = diceController;
+        this.screen = screen;
     }
 
     void initTurns(Display display, DiceController diceController, Screen screen){
-        for (int i = 0; i < 5; i++) {
+        for (int i = 1; i < 5; i++) {
             Player player = new Player("player" + i, diceController);
             CLI cli = new CLI("player" + i, logger, display, screen);
             playerList.add(player);
@@ -48,10 +50,13 @@ public class TurnController {
 
                 System.out.println(player.getName() + "'s turn is completed.");
 
-                if (/* some condition */){
+                /*
+                if (some condition){
                     playing = false; // End game loop
                     break;
                 }
+                 */
+
             }
         }
     }
