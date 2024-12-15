@@ -2,6 +2,8 @@ package Controller;
 
 import Controller.CLI;
 import Model.Player;
+import View.Display;
+import com.googlecode.lanterna.screen.Screen;
 
 import java.util.ArrayList;
 import java.util.HashMap;

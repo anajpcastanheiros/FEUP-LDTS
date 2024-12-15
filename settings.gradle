@@ -1,2 +1,6 @@
 rootProject.name = 'project-t03g04'
+include 'src:main:Tests'
+findProject(':src:main:Tests')?.name = 'Tests'
+include 'src:test:java'
+findProject(':src:test:java')?.name = 'java'
 
