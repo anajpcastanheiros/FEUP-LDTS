@@ -1,16 +1,17 @@
 package Model;
 
-public class Cell {
-    public String name;
-    protected float price;
-    protected int step;
-    protected int houses;
-    protected float mortgage;
+// Abstract Cell class
+abstract class Cell {
+    private String name;
 
-    String getName(){return name;}
-    int getHouses(){return houses;}
-    float getMortgage(){return mortgage;}
-    int getStep(){return step;}
-    float getPrice(){return price;}
+    public Cell(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public abstract String getDescription();
 }
 
