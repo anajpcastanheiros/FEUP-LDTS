@@ -5,6 +5,7 @@ import Model.Player;
 import Model.Dice;
 import View.Board;
 import View.Display;
+import View.InitializerView;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
@@ -26,7 +27,10 @@ public class Game {
     private Board board;
     private Display display;
     private CLI cli;
-    private Dice dice;
+    private InitializerView view;
+
+    private DiceController diceCTRL;
+    private PropertyController propCTRL;
 
     public Game() {
         try {
@@ -37,34 +41,40 @@ public class Game {
             screen = new TerminalScreen(terminal);
             screen.startScreen();
 
-            // Load board content
+            // Initialize Board
             List<String> lines = Files.readAllLines(Paths.get(FILE_PATH));
             board = new Board(lines);
 
-            // Initialize Display for CLI
+            // Initialize Display
             display = new Display(screen, BOARD_WIDTH + 1, 0, CLI_WIDTH - 2, HEIGHT - 2);
-            dice = new Dice(display);
-            // Initialize the CLI with relevant components
-            Player player = new Player("Joe", dice); // Replace with your actual player initialization
+
+            // Initialize View
+            view = new InitializerView(display, board, screen);
+
+
+            // Initialize the singleton classes
+            diceCTRL = new DiceController(display);
+            propCTRL = new PropertyController();
+
+            //Implemementar logica para criar numero de jogadores e adicionar a lista
+
+            Player player = new Player("Joe", diceCTRL); // Replace with your actual player initialization
             CommandLogger logger = new CommandLogger(); // Replace with your actual logger initialization
-            cli = new CLI(player, logger, display, screen); // Pass the screen to the CLI
+
+            // cli tem de ser initializado na classe turno para a rotaçao de jogadores
+            cli = new CLI(player, logger, display, screen);
+
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void draw() throws IOException {
-        screen.clear();
-        board.drawBoardWithColor(screen.newTextGraphics());
-        display.drawBorder(); // Draw the CLI border
-        screen.refresh();
-    }
+
 
     public void run() {
         try {
-            draw(); // Initial board and CLI drawing
-            // Delegate game logic to the CLI
+            view.draw();
             cli.run();
             screen.refresh();
 

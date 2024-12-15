@@ -9,7 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class CLI {
-    private final CommandLogger logger;
+    private final CommandLogger logger; // = new CommandLogger()
+    //CommandLogger logger"[i]" = new CommandLogger();
     private final Display display;
     private final Map<String, Command> commands;
     private final Screen screen;
@@ -36,15 +37,17 @@ public class CLI {
             try {
                 switch (command.toLowerCase()) {
                     case "quit":
-                        display.showMessage("Exiting the game...", 1, 4);
+                        display.showMessage("Exiting the game...", 1, 17);
                         return;
 
                     case "buy -property":
+                        //if (rolledDice)
                         processInput("buy -property");
                         break;
 
                     case "roll":
                         processInput("roll");
+                        //Turncontroller.diceRolled = True;
                         break;
 
                     case "buy -house":
@@ -56,22 +59,22 @@ public class CLI {
                         break;
 
                     case "commands":
-                        display.showMessage("Commands:", 1, 4);
-                        display.showMessage("buy -property              buys current ", 1, 5);
-                        display.showMessage("                           property",1,6);
-                        display.showMessage("roll                       rolls the dice", 1, 7);
-                        display.showMessage("buy -house<n>, <name>      buys n houses", 1, 8);
-                        display.showMessage("                           for the selected ",1,9);
-                        display.showMessage("                           property", 1,10);
-                        display.showMessage("quit                       quits game", 1, 11);
+                        display.showMessage("Commands:", 1, 17);
+                        display.showMessage("buy -property              buys current ", 1, 18);
+                        display.showMessage("                           property",1,19);
+                        display.showMessage("roll                       rolls the dice", 1, 20);
+                        display.showMessage("buy -house<n>, <name>      buys n houses", 1, 21);
+                        display.showMessage("                           for the selected ",1,22);
+                        display.showMessage("                           property", 1,23);
+                        display.showMessage("quit                       quits game", 1, 24);
                         break;
 
                     default:
-                        display.showMessage("Unknown command: " + command, 1, 4);
+                        display.showMessage("Unknown command: " + command, 1, 17);
                         break;
                 }
             } catch (Exception e) {
-                display.showMessage("An error occurred: " + e.getMessage(), 1, 4);
+                display.showMessage("An error occurred: " + e.getMessage(), 1, 17);
             }
 
 
@@ -87,9 +90,9 @@ public class CLI {
         if (command != null) {
             command.execute();           // Execute the command
             logger.logCommand(command);
-            display.showMessage(command.getDescription(), 1, 4);
+            display.showMessage(command.getDescription(), 1, 17);
         } else {
-            display.showMessage("Invalid command. Try again.", 1, 4);
+            display.showMessage("Invalid command. Try again.", 1, 17);
         }
     }
 }

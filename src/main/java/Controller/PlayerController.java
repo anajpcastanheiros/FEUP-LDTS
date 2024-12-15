@@ -1,13 +1,15 @@
 package Controller;
 
-import Model.Dice;
 import Model.Player;
+
+//Todo: End turn in line 32
 
 public class PlayerController {
     private static int consecutiveRolls = 0;
     private static int consecutiveDoubles = 0;
 
-    public static void rollDice(Player player, Dice dice) throws InterruptedException {
+    public static void rollDice(Player player, DiceController dice) {
+
         if (player.getState()){
             if (consecutiveRolls != 3){
                 dice.rollDices();
@@ -22,7 +24,7 @@ public class PlayerController {
                 //end turn
             }
         } else {
-            int steps = dice.rollDices();
+            int steps = DiceController.rollDices();
             //pawn.move(steps)
             player.position += steps;
         }

@@ -1,5 +1,6 @@
 package Model;
 
+import Controller.DiceController;
 import Controller.PlayerController;
 
 import java.util.List;
@@ -8,12 +9,12 @@ public class Player {
     private final String name;
     private boolean jail = false;
     public int position;
-    private Dice dice;
+    private DiceController diceCTRL;
     private List<Property> Properties;
 
-    public Player(String name, Dice dice) {
+    public Player(String name, DiceController diceCTRL) {
         this.name = name;
-        this.dice = dice;
+        this.diceCTRL = diceCTRL;
     }
 
     public String getName() {
@@ -24,8 +25,8 @@ public class Player {
         this.jail = jail;
     }
 
-    public void rollDice() throws InterruptedException {
-        PlayerController.rollDice(this, dice);
+    public void rollDice() {
+        PlayerController.rollDice(this, diceCTRL);
     }
 
     public void buyProperty() {
