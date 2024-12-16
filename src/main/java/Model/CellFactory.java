@@ -1,7 +1,7 @@
 package Model;
 
 public class CellFactory {
-    public Cell createCell(String type, String name, int price, int rent, int housePrice) {
+    public Cell createCell(String type, String name, int price, int rent, int housePrice, int hotelPrice) {
         switch (type) {
             case "Start":
                 return new Start();
@@ -12,7 +12,7 @@ public class CellFactory {
             case "ParkingSpot":
                 return new ParkingSpot();
             case "Property":
-                return new Property(name, price, rent, housePrice);
+                return new Property(name, price, rent, housePrice, hotelPrice);
             default:
                 throw new IllegalArgumentException("Unknown cell type: " + type);
         }

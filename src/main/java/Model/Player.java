@@ -1,15 +1,13 @@
 package Model;
 
-import Controller.CellManager;
-import Controller.DiceController;
 import Controller.PlayerController;
-import Controller.PropertyController;
 
 import java.util.List;
 
 public class Player {
     private final String name;
     public int position;
+    public int account_balance;
 
 
     private List<Property> Properties;
@@ -17,8 +15,10 @@ public class Player {
     private boolean bankrupt = false;
     private boolean jail = false;
 
-    public Player(String name) {
+    public Player(String name, int initialBalance) {
+
         this.name = name;
+        this.account_balance = initialBalance;
     }
 
 

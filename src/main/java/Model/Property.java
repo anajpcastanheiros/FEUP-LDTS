@@ -6,17 +6,26 @@ public class Property extends Cell{
     public final int price;
     private final int rent;
     private final int housePrice;
+    private final int houseRent;
     private int houseNumber;
 
-    Property(String name, int price, int rent, int housePrice){
+    Property(String name, int price, int rent, int housePrice, int houseRent){
         super();
         this.name = name;
         this.price = price;
         this.rent = rent;
         this.housePrice = housePrice;
+        this.houseRent = houseRent;
     }
 
     public int getRent() {
+
+        if(houseNumber > 0 && houseNumber != 5){
+            return rent + houseRent * houseNumber;
+        }
+        else if(houseNumber == 5){
+            return rent + houseRent * 6;
+        }
         return rent;
     }
 
@@ -35,9 +44,13 @@ public class Property extends Cell{
     public void setHouseNumber(int houseNumber) {
         this.houseNumber = houseNumber;
     }
+    public String getName(){
+        return name;
+    }
 
     @Override
     public String getDescription() {
         return "";
     }
 }
+

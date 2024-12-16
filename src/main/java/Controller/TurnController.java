@@ -32,7 +32,7 @@ public class TurnController {
 
     void initTurns(){
         for (int i = 1; i < 5; i++) {
-            Player player = new Player("player" + i);
+            Player player = new Player("player" + i, 1500);
             CLI cli = new CLI(player, display, screen, cellCTRL);
             playerList.add(player);
             playerCliMap.put(player, cli);
