@@ -20,7 +20,7 @@ public class CLI {
 
     public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
         this.display = display;
-        this.screen = screen; // Initialize the screen field
+        this.screen = screen;
         this.player = player;
 
         //Initialize all the commands
@@ -36,7 +36,7 @@ public class CLI {
         display.showMessage("Turn: "+ player.getName(), 1, 18);
 
         while (true) {
-            String command = display.getInput(screen); // Use the screen instance
+            String command = display.getInput(screen);
 
             if (command == null) continue;
             try {
@@ -46,6 +46,7 @@ public class CLI {
                         return;
 
                     case "turn -end":
+                        diceRolled = false;
                         display.showMessage("Turn ended", 1, 18);
                         return;
 
@@ -62,8 +63,8 @@ public class CLI {
                         break;
 
                     case "roll":
-                        processInput("roll");
-                        diceRolled = true;
+                        if (!diceRolled){ processInput("roll"); diceRolled = true;}
+                        else { display.showMessage("You already rolled the dice", 1, 18);}
                         break;
 
                     case "buy -house":
@@ -100,7 +101,7 @@ public class CLI {
             } catch (Exception e) {
                 display.showMessage("An error occurred: " + e.getMessage(), 1, 18);
             }
-            screen.refresh(); // Refresh the screen
+            screen.refresh();
         }
 
     }
@@ -110,7 +111,7 @@ public class CLI {
         Command command = commands.get(input);
 
         if (command != null) {
-            command.execute();           // Execute the command
+            command.execute();
             logger.logCommand(command);
             display.showMessage(command.getDescription(), 1, 18);
         } else {

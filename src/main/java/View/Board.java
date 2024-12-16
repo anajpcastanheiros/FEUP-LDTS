@@ -2,15 +2,23 @@ package View;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.screen.Screen;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
 public class Board {
     private List<String> lines;
+    private Screen screen;
 
-    public Board(List<String> lines) {
+    private int width;
+    private int height;
+    public Board(List<String> lines, Screen screen, int width, int height) {
         this.lines = lines;
+        this.screen = screen;
+        this.width = width;
+        this.height = height;
     }
 
     // Method to draw the board with color
@@ -33,5 +41,21 @@ public class Board {
             }
             y++;
         }
+    }
+
+    public void showMessage(String message, int relativeX, int relativeY) throws IOException {
+        showMessage(message, relativeX, relativeY, TextColor.ANSI.WHITE);
+    }
+
+    public void showMessage(String message, int relativeX, int relativeY, TextColor color) throws IOException {
+        TextGraphics textGraphics = screen.newTextGraphics();
+        textGraphics.setForegroundColor(color); // Set text color
+
+        if (relativeX >= 0 && relativeX < width - 2 && relativeY >= 0 && relativeY < height - 2) {
+            int maxMessageLength = Math.min(width - 2 - relativeX, message.length());
+            String trimmedMessage = message.substring(0, maxMessageLength);
+            textGraphics.putString(1 + relativeX, 1 + relativeY, trimmedMessage);
+        }
+        screen.refresh();
     }
 }

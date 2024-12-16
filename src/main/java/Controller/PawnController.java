@@ -1,59 +1,86 @@
 package Controller;
 
-import Model.Pawn;
 import Model.Player;
 import Model.Position;
-import View.Display;
+import View.Board;
 import View.PawnView;
 
 import java.io.IOException;
 
 public class PawnController {
-    private static final int cellWidth = 21;
+    private static final int cellWidth = 22;
     private static final int cellHeight = 10;
-    private static int x=0;
-    private static int y=0;
-    private static Display display;
-    static PawnView view = new PawnView(display);
+    private static PawnView view;
+    private static Board board;
+    private static int x;
+    private static int y;
 
-    PawnController(Display display){
-        this.display = display;
+
+
+    PawnController(Board board, int height, int width){
+        //view = new PawnView(board);
+        this.board = board;
+        x = width - 13;
+        y = height - 9;
+        System.out.println(x);
+        System.out.println(y);
     }
 
+    public static void showSelf(Player player) throws IOException {
+        view = new PawnView(board, player.getPawnColor());
+        if (player.ref == 1) {player.setPawnX(91); player.setPawnY(44);}
+        else if (player.ref == 2) {player.setPawnX(95); player.setPawnY(44);}
+        else if (player.ref == 3) {player.setPawnX(99); player.setPawnY(44);}
+        else {player.setPawnX(103); player.setPawnY(44);}
+        Position pos = new Position(player.getPawnX(), player.getPawnY());
+        view.draw(pos);
+    }
 
     public static void move(int steps, Player player) throws IOException {
-        int boardWidth = 5;
-        int boardHeight = 5;
+        view = new PawnView(board, player.getPawnColor());
+
+        x = player.getPawnX();
+        y = player.getPawnY();
 
         int pos = player.getPosition_index();
+        Position position1 = new Position(x ,y);
+        view.removePawn(position1);
 
-        int totalCells = 2 * (boardWidth + boardHeight - 2);
+        int totalCells = 16;
 
-        for (int i = 0; i < steps + pos; i++){
-            //move right
-            if (y == 0 && x < (boardWidth - 1) * cellWidth){
-                x += cellWidth;
-            }
-            //move down
-            else if (x == (boardWidth - 1) * cellWidth && y < (boardHeight - 1) * cellHeight){
+        for (int i = 0; i < steps; i++) {
+            int currentPosition = (pos + i) % totalCells;
+
+            // Move down
+            if (currentPosition >= 12) {
                 y += cellHeight;
+                System.out.println("Went down");
             }
-            //move left
-            else if (y == (boardHeight - 1) * cellHeight && x > 0){
-                x -= cellWidth;
+            // Move right
+            else if (currentPosition >= 8) {
+                x += cellWidth;
+                System.out.println("Went right");
             }
-            //move up
-            else if (x == 0 && y > 0) {
+            // Move up
+            else if (currentPosition >= 4) {
                 y -= cellHeight;
+                System.out.println("Went up");
+            }
+            // Move left
+            else if (currentPosition >= 0) {
+                x -= cellWidth;
+                System.out.println("Went left");
             }
         }
 
-        Position position = new Position(x, y);
+        Position position2 = new Position(x, y);
 
         int newPos = (pos + steps) % totalCells;
-
         player.setPosition_index(newPos);
 
-        view.draw(position);
+        player.setPawnX(x);
+        player.setPawnY(y);
+
+        view.draw(position2);
     }
 }

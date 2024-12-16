@@ -11,11 +11,9 @@ public class DiceController {
     static boolean doubles;
     private static final Dice dice = new Dice();
     private static DiceView view;
-    static Pawn pawn;
 
-    public DiceController(Display display, Pawn pawn) {
+    public DiceController(Display display) {
         this.view = new DiceView(display);
-        this.pawn = pawn;
     }
 
     public static int rollDices() throws IOException {
@@ -26,7 +24,7 @@ public class DiceController {
             try {
                 int currentDice1 = dice.random.nextInt(6) + 1;
                 int currentDice2 = dice.random.nextInt(6) + 1;
-                view.displayRoll(currentDice1, currentDice2);
+
             } catch (Exception e) {
                 System.err.println("An error occurred during dice roll: " + e.getMessage());
                 e.printStackTrace();
@@ -35,10 +33,9 @@ public class DiceController {
 
         finalDice1 = dice.random.nextInt(6) + 1;
         finalDice2 = dice.random.nextInt(6) + 1;
+        view.displayRoll(finalDice1, finalDice2);
 
         doubles = (finalDice1 == finalDice2);
-
-        pawn.move();
 
         return finalDice1 + finalDice2;
     }

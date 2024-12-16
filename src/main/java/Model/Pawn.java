@@ -2,19 +2,44 @@ package Model;
 
 
 import Controller.PawnController;
+import Controller.PlayerController;
+import com.googlecode.lanterna.TextColor;
+import org.w3c.dom.Text;
 
 import java.io.IOException;
 
 public class Pawn{
+    int x = 97;
+    int y = 44;
     Player player;
-    int steps;
+    TextColor color;
 
-    Pawn(Player player, int steps){
+    Pawn(Player player, TextColor color){
         this.player = player;
-        this.steps = steps;
+        this.color = color;
     }
 
-    public void move() throws IOException {
+    public void setX(int x){
+        this.x = x;
+    }
+
+    public void setY(int y){
+        this.y = y;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public void showSelf(Player player) throws IOException {
+        PawnController.showSelf(player);
+    }
+
+    public void move(int steps) throws IOException {
         PawnController.move(steps, player);
     }
 }

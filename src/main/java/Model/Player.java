@@ -1,13 +1,17 @@
 package Model;
 
 import Controller.PlayerController;
+import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
 import java.util.List;
 
 public class Player {
     private final String name;
-    public int position_index;
+    public int position_index = 0;
+    public int ref;
+    public TextColor color;
+    public Pawn pawn;
 
 
     private List<Property> Properties;
@@ -15,21 +19,45 @@ public class Player {
     private boolean bankrupt = false;
     private boolean jail = false;
 
-    public Player(String name) {
+    public Player(String name, int ref, TextColor color) {
         this.name = name;
+        this.ref = ref;
+        this.color = color;
+        this.pawn = new Pawn(this, color);  // Initialize pawn after color is set
     }
 
 
+    public void setPawnX(int x){
+        pawn.setX(x);
+    }
+
+    public void setPawnY(int y){
+        pawn.setY(y);
+    }
+
+    public int getPawnX(){
+        return pawn.getX();
+    }
+
+    public int getPawnY(){
+        return pawn.getY();
+    }
 
     public void rollDice() throws IOException {
-        PlayerController.rollDice(this);
+        PlayerController.rollDice(this, pawn);
     }
 
     public void buyProperty() {
         PlayerController.buyProperty(this, position_index);
     }
 
+    public void showPawn() throws IOException {
+        pawn.showSelf(this);
+    }
 
+    public TextColor getPawnColor(){
+        return pawn.color;
+    }
 
     public void buyHouse() {
         PlayerController.buyHouse(this);

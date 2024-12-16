@@ -17,7 +17,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 
-import static Controller.DiceController.pawn;
 
 public class Game {
     private static final String FILE_PATH = "src/main/java/Assets/board.txt"; // Path to the board text file
@@ -48,7 +47,7 @@ public class Game {
 
             // Initialize Board
             List<String> lines = Files.readAllLines(Paths.get(FILE_PATH));
-            board = new Board(lines);
+            board = new Board(lines, screen, BOARD_WIDTH, HEIGHT);
 
             // Initialize Display
             display = new Display(screen, BOARD_WIDTH + 1, 0, CLI_WIDTH - 2, HEIGHT - 2);
@@ -57,10 +56,10 @@ public class Game {
             view = new InitializerView(display, board, screen);
 
             // Initialize the singleton classes
-            //diceCTRL = new DiceController(display, pawn);
+            diceCTRL = new DiceController(display);
             propCTRL = new PropertyController();
             cellCTRL = new CellManager();
-            pawnCTRL = new PawnController(display);
+            pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
 
             turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
 

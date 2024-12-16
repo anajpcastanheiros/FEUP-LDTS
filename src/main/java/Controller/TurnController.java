@@ -2,6 +2,7 @@ package Controller;
 
 import Model.Player;
 import View.Display;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
@@ -30,12 +31,16 @@ public class TurnController {
         this.cellCTRL = cellController;
     }
 
-    void initTurns(){
+    void initTurns() throws IOException {
+        List<TextColor> colors = List.of(TextColor.ANSI.RED, TextColor.ANSI.YELLOW, TextColor.ANSI.GREEN, TextColor.ANSI.BLUE);
         for (int i = 1; i < 5; i++) {
-            Player player = new Player("player" + i);
+            System.out.println("initTurns: "+i);
+            Player player = new Player("player" + i, i, colors.get(i-1));
+            System.out.println(colors.get(i-1));
             CLI cli = new CLI(player, display, screen, cellCTRL);
             playerList.add(player);
             playerCliMap.put(player, cli);
+            player.showPawn();
         }
     }
 
