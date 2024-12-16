@@ -25,8 +25,8 @@ public class PlayerController {
             }
         } else {
             int steps = DiceController.rollDices();
-            //pawn.move(steps)
-            player.position += steps;
+            //pawn.move(steps, player)
+            //player.position += steps;
         }
 
     }

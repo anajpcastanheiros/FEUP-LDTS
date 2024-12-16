@@ -1,15 +1,12 @@
 package Model;
 
-import Controller.CellManager;
-import Controller.DiceController;
 import Controller.PlayerController;
-import Controller.PropertyController;
 
 import java.util.List;
 
 public class Player {
     private final String name;
-    public int position;
+    public int position_index;
 
 
     private List<Property> Properties;
@@ -28,7 +25,7 @@ public class Player {
     }
 
     public void buyProperty() {
-        PlayerController.buyProperty(this, position);
+        PlayerController.buyProperty(this, position_index);
     }
 
 
@@ -71,5 +68,13 @@ public class Player {
 
     public void setBankrupt(boolean bankrupt){
         this.bankrupt = bankrupt;
+    }
+
+    public int getPosition() {
+        return position_index;
+    }
+
+    public void setPosition(int position) {
+        this.position_index = position;
     }
 }
