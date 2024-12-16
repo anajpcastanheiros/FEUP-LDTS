@@ -1,19 +1,31 @@
-package Controller.Commands;
+package Controller;
 
+import Model.Pawn;
 import Model.Player;
 import Model.Position;
+import View.Display;
+import View.PawnView;
+
+import java.io.IOException;
 
 public class PawnController {
     private static final int cellWidth = 21;
     private static final int cellHeight = 10;
-    private int x=0;
-    private int y=0;
+    private static int x=0;
+    private static int y=0;
+    private static Display display;
+    static PawnView view = new PawnView(display);
 
-    public Position move(int steps, Player player){
+    PawnController(Display display){
+        this.display = display;
+    }
+
+
+    public static void move(int steps, Player player) throws IOException {
         int boardWidth = 5;
         int boardHeight = 5;
 
-        int pos = player.getPosition();
+        int pos = player.getPosition_index();
 
         int totalCells = 2 * (boardWidth + boardHeight - 2);
 
@@ -40,8 +52,8 @@ public class PawnController {
 
         int newPos = (pos + steps) % totalCells;
 
-        player.setPosition(newPos);
+        player.setPosition_index(newPos);
 
-        return position;
+        view.draw(position);
     }
 }

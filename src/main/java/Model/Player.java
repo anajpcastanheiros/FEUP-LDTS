@@ -2,6 +2,7 @@ package Model;
 
 import Controller.PlayerController;
 
+import java.io.IOException;
 import java.util.List;
 
 public class Player {
@@ -20,7 +21,7 @@ public class Player {
 
 
 
-    public void rollDice() {
+    public void rollDice() throws IOException {
         PlayerController.rollDice(this);
     }
 
@@ -70,11 +71,11 @@ public class Player {
         this.bankrupt = bankrupt;
     }
 
-    public int getPosition() {
+    public int getPosition_index() {
         return position_index;
     }
 
-    public void setPosition(int position) {
+    public void setPosition_index(int position) {
         this.position_index = position;
     }
 }
