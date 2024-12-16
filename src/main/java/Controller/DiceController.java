@@ -16,7 +16,7 @@ public class DiceController {
         this.view = new DiceView(display);
     }
 
-    public static int rollDices() throws IOException {
+    public static int rollDices(boolean inJail) throws IOException {
         int finalDice1;
         int finalDice2;
 
@@ -30,14 +30,17 @@ public class DiceController {
                 e.printStackTrace();
             }
         }
-
         finalDice1 = dice.random.nextInt(6) + 1;
         finalDice2 = dice.random.nextInt(6) + 1;
-        view.displayRoll(finalDice1, finalDice2);
 
-        doubles = (finalDice1 == finalDice2);
+        if (inJail){
+            doubles = (finalDice1 == finalDice2);
+        } else {
+            finalDice1 = dice.random.nextInt(6) + 1;
+        }
 
-        return finalDice1 + finalDice2;
+        view.displayRoll(finalDice1, finalDice2, inJail);
+        return finalDice1;
     }
 }
 

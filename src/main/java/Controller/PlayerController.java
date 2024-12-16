@@ -15,7 +15,7 @@ public class PlayerController {
 
         if (player.getState()){
             if (consecutiveRolls != 3){
-                DiceController.rollDices();
+                DiceController.rollDices(true);
                 if (DiceController.doubles) {
                     consecutiveDoubles++;
                     if (consecutiveDoubles == 3) {
@@ -27,7 +27,7 @@ public class PlayerController {
                 //end turn
             }
         } else {
-            int steps = DiceController.rollDices();
+            int steps = DiceController.rollDices(false);
             System.out.println(steps);
             pawn.move(steps);
         }
