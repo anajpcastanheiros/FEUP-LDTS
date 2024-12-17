@@ -11,6 +11,10 @@ public class CellManager {
         }
     };
 
+    public Cell getCell() {
+        return cell;
+    }
+
     public void initCells (){
         CellFactory factory = new CellFactory();
         cell.addCell(factory.createCell("Start", "start", 0, 0, 0), null);

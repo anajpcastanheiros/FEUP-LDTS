@@ -1,15 +1,19 @@
 package Controller;
 
+import Model.Cell;
 import Model.Pawn;
 import Model.Player;
 
 import java.io.IOException;
 
-//Todo: End turn in line 32
-
 public class PlayerController {
     private static int consecutiveRolls = 0;
     private static int consecutiveDoubles = 0;
+    private static Cell cell;
+
+    PlayerController(Cell cell){
+        this.cell = cell;
+    }
 
     public static void rollDice(Player player, Pawn pawn) throws IOException {
 
@@ -23,13 +27,12 @@ public class PlayerController {
                     }
                 }
                 consecutiveRolls++;
-            } else {
-                //end turn
             }
         } else {
             int steps = DiceController.rollDices(false);
-            System.out.println(steps);
             pawn.move(steps);
+
+
         }
 
     }

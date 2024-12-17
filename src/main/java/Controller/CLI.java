@@ -1,5 +1,6 @@
 package Controller;
 import Controller.Commands.*;
+import Model.Cell;
 import Model.Player;
 import View.Display;
 import com.googlecode.lanterna.screen.Screen;
@@ -17,11 +18,17 @@ public class CLI {
     private final Player player;
 
     private boolean diceRolled = false;
+    private int consecutiveRolls = 0;
+    private boolean canBuy;
+
+    private CellManager cellCTRL;
 
     public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
         this.display = display;
         this.screen = screen;
         this.player = player;
+
+        this.cellCTRL = cellCTRL;
 
         //Initialize all the commands
         this.commands = new HashMap<>();
@@ -29,6 +36,18 @@ public class CLI {
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player));
         commands.put("player -state", new GetPlayerStateCommand(player));
+    }
+
+    void handleOnCell(){
+        Cell cell = cellCTRL.getCell();
+        int index = player.position_index;
+        Cell key = cell.getKey(index);
+        if (cell.getCells().get(key) != null){
+            //call command pay rent on current player
+            //cell.getCells().get(key).deposit <--- isto é chamado dentro desse command
+        } else {
+            canBuy = true;
+        }
     }
 
     public void run() throws IOException {
@@ -55,7 +74,7 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        if (diceRolled) {
+                        if (diceRolled && canBuy) {
                             processInput("buy -property");
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
@@ -64,6 +83,8 @@ public class CLI {
 
                     case "roll":
                         if (!diceRolled){ processInput("roll"); diceRolled = true;}
+                        else if (consecutiveRolls < 3 && player.getState()){processInput("roll"); consecutiveRolls++;}
+                        else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
                         break;
 

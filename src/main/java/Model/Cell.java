@@ -1,5 +1,6 @@
 package Model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,6 +21,11 @@ public abstract class Cell {
     public Map<Cell, Player> getCells() {
         return cells;
     }
+
+    public Cell getKey(int index) {
+        return new ArrayList<>(cells.keySet()).get(index);
+    }
+
 
     // Abstract method for description
     public abstract String getDescription();
