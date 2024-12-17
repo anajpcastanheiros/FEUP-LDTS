@@ -12,6 +12,7 @@ public class Player {
     public int ref;
     public TextColor color;
     public Pawn pawn;
+    public int account_balance = 1500;
 
 
     private List<Property> Properties;
