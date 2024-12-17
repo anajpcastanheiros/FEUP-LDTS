@@ -4,7 +4,6 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
@@ -12,8 +11,8 @@ public class Board {
     private List<String> lines;
     private Screen screen;
 
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
     public Board(List<String> lines, Screen screen, int width, int height) {
         this.lines = lines;
         this.screen = screen;

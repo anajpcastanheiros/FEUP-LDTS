@@ -34,7 +34,7 @@ public class CLI {
         this.commands = new HashMap<>();
         commands.put("buy -property", new BuyPropertyCommand(player));
         commands.put("roll", new RollDiceCommand(player));
-        commands.put("buy -house", new BuyHouseCommand(player));
+        commands.put("buy -house", new BuyHouseCommand(player, cellCTRL.getCell()));
         commands.put("player -state", new GetPlayerStateCommand(player));
     }
 

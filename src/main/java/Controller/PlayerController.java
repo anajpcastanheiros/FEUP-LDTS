@@ -3,8 +3,10 @@ package Controller;
 import Model.Cell;
 import Model.Pawn;
 import Model.Player;
+import Model.Property;
 
 import java.io.IOException;
+import java.util.Map;
 
 public class PlayerController {
     private static int consecutiveRolls = 0;
@@ -40,7 +42,14 @@ public class PlayerController {
     public static void buyProperty(Player player, int position) {
     }
 
-    public static void buyHouse(Player player) {
+    public static void buyHouse(Player player, Property property) {
+        int num;
+        if (property.getHouseNumber()<5){
+            num = property.getHouseNumber()+1;
+        } else {
+            num = property.getHouseNumber();
+        }
+        property.setHouseNumber(num);
     }
 
     public static String getStateDescription() {

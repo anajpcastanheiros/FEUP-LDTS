@@ -1,21 +1,18 @@
 package Model;
 
-class House extends Cell {
+class House {
     private final String name;
     private final int housePrice;
     private final int houseRent;
-    private int level; // The level of the house (1-4, or 0 if no houses)
+    private int level = 0; // The level of the house (1-4, or 0 if no houses)
     private Player owner;
-
 
     public House(String name, int housePrice, int houseRent) {
         super();
         this.name = name;
         this.housePrice = housePrice;
         this.houseRent = houseRent;
-        this.level = 0; // Initially no houses
     }
-
 
     public String getName() {
         return name;
@@ -58,9 +55,4 @@ class House extends Cell {
         }
     }
 
-    // Description
-    @Override
-    public String getDescription() {
-        return "House: " + name + ", House Price: $" + housePrice + ", Rent: $" + getRent() + ", House Level: " + level;
-    }
 }

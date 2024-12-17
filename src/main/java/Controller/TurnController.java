@@ -16,7 +16,7 @@ public class TurnController {
     private final DiceController diceController;
     private final Screen screen;
 
-    private CellManager cellCTRL;
+    private final CellManager cellCTRL;
 
     List<Player> playerList = new ArrayList<>();
     Map<Player, CLI> playerCliMap = new HashMap<>();

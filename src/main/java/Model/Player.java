@@ -5,6 +5,7 @@ import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 public class Player {
     private final String name;
@@ -60,13 +61,14 @@ public class Player {
         return pawn.color;
     }
 
-    public void buyHouse() {
-        PlayerController.buyHouse(this);
+    public void buyHouse(Property property) {
+        PlayerController.buyHouse(this, property);
     }
 
-    public String buyHouseDescription(){
-        if (jail) return "You cannot buy a house because you are in Jail";
-        else return "Bought House";
+    public String buyHouseDescription(boolean success){
+        if (success) return "Bought House";
+        else return "The cell you are in is not a property";
+
     }
 
     public String buyPropertyDescription(){
