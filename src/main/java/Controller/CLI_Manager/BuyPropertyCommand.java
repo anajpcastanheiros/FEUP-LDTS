@@ -1,19 +1,31 @@
 package Controller.CLI_Manager;
 
+import Model.Cell_Manager.Cell;
+import Model.Player.Player;
+import Model.Cell_Manager.Property;
 import Model.Player.Player;
 
 public class BuyPropertyCommand implements Command {
     private Player player;
+    private Cell cell;
+    private boolean success;
 
-    public BuyPropertyCommand(Player player) {
+    public BuyPropertyCommand(Player player, Cell cell) {
         this.player = player;
+        this.cell = cell;
     }
 
     public void execute() {
-        player.buyProperty();
+        if (cell.getKey(player.position_index - 1) instanceof Property property){
+            player.buyProperty(property);
+            success = true;
+        }
+        else {
+            success = false;
+        }
     }
 
     public String getDescription() {
-        return player.buyPropertyDescription();
+        return player.buyPropertyDescription(success);
     }
 }

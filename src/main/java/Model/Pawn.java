@@ -41,4 +41,8 @@ public class Pawn{
     public void move(int steps) throws IOException {
         PawnController.move(steps, player);
     }
+
+    public void showJail() throws IOException {
+        PawnController.showJail(player);
+    }
 }

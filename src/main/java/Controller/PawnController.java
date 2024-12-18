@@ -83,4 +83,13 @@ public class PawnController {
 
         view.draw(position2);
     }
+    public static void showJail(Player player) throws IOException {
+        if (player.ref == 1) {player.setPawnX(91 - 4 * cellWidth);}
+        else if (player.ref == 2) {player.setPawnX(95);}
+        else if (player.ref == 3) {player.setPawnX(99);}
+        else {player.setPawnX(103);}
+        player.setPawnY(44);
+        Position position = new Position(player.getPawnX(), 44);
+        PawnView.draw(position);
+    }
 }

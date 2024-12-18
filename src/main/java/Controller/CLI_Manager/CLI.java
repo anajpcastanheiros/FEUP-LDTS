@@ -1,6 +1,8 @@
 package Controller.CLI_Manager;
 import Controller.Cell_Manager.CellManager;
 import Model.Cell_Manager.Cell;
+import Model.Cell_Manager.GoToJail;
+import Model.Cell_Manager.Property;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.screen.Screen;
@@ -32,19 +34,23 @@ public class CLI {
 
         //Initialize all the commands
         this.commands = new HashMap<>();
-        commands.put("buy -property", new BuyPropertyCommand(player));
+        commands.put("buy -property", new BuyPropertyCommand(player, cellCTRL.getCell()));
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player, cellCTRL.getCell()));
         commands.put("player -state", new GetPlayerStateCommand(player));
+        commands.put("GoJail", new GoJailCommand(player, cellCTRL.getCell()));
     }
 
-    void handleOnCell(){
+    void handleOnCell() throws IOException, InterruptedException {
         Cell cell = cellCTRL.getCell();
         int index = player.position_index;
         Cell key = cell.getKey(index);
         if (cell.getCells().get(key) != null){
             //call command pay rent on current player
             //cell.getCells().get(key).deposit <--- isto é chamado dentro desse command
+        }
+        if (cell.getKey(player.position_index - 1) instanceof GoToJail) {
+            processInput("GoJail");
         } else {
             canBuy = true;
         }
@@ -74,18 +80,22 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        if (diceRolled && canBuy) {
+                        /*if (diceRolled && canBuy) {
                             processInput("buy -property");
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         }
+
+                         */
+                        processInput("buy -property");
                         break;
 
                     case "roll":
-                        if (!diceRolled){ processInput("roll"); diceRolled = true;}
+                        if (/*!diceRolled*/true){ processInput("roll"); diceRolled = true;}
                         else if (consecutiveRolls < 3 && player.getState()){processInput("roll"); consecutiveRolls++;}
                         else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
+                        handleOnCell();
                         break;
 
                     case "buy -house":
