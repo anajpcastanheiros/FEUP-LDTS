@@ -2,7 +2,7 @@ package Model;
 
 import java.io.IOException;
 
-class GoToJail extends Cell {
+public class GoToJail extends Cell {
     private boolean jail;
 
     public GoToJail() {
