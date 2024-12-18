@@ -13,7 +13,7 @@ public class Player {
     public TextColor color;
     public Pawn pawn;
     public int account_balance = 1500;
-
+    public int price;
 
     private List<Property> Properties;
 
@@ -44,12 +44,24 @@ public class Player {
         return pawn.getY();
     }
 
+    public List<Property> getProperties() {
+        return Properties;
+    }
+
     public void rollDice() throws IOException {
         PlayerController.rollDice(this, pawn);
     }
 
-    public void buyProperty() {
-        PlayerController.buyProperty(this, position_index);
+    public void withdraw(){
+        PlayerController.withdraw(price, account_balance);
+    }
+
+    public void deposit(){
+        PlayerController.deposit(price, account_balance);
+    }
+
+    public void buyProperty(Property property) {
+        PlayerController.buyProperty(this, property);
     }
 
     public void showPawn() throws IOException {
@@ -69,8 +81,8 @@ public class Player {
         else return "Bought House";
     }
 
-    public String buyPropertyDescription(){
-        if (jail) return "You cannot buy a property because you are in Jail";
+    public String buyPropertyDescription(boolean success){
+        if (success) return "You cannot buy a property because you are in Jail";
         else return "Bought Property";
     }
 

@@ -32,7 +32,7 @@ public class CLI {
 
         //Initialize all the commands
         this.commands = new HashMap<>();
-        commands.put("buy -property", new BuyPropertyCommand(player));
+        commands.put("buy -property", new BuyPropertyCommand(player, cellCTRL.getCell()));
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player));
         commands.put("player -state", new GetPlayerStateCommand(player));
@@ -74,11 +74,14 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        if (diceRolled && canBuy) {
+                        /*if (diceRolled && canBuy) {
                             processInput("buy -property");
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         }
+
+                         */
+                        processInput("buy -property");
                         break;
 
                     case "roll":

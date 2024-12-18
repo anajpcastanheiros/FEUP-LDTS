@@ -3,6 +3,7 @@ package Controller;
 import Model.Cell;
 import Model.Pawn;
 import Model.Player;
+import Model.Property;
 
 import java.io.IOException;
 
@@ -32,12 +33,30 @@ public class PlayerController {
             int steps = DiceController.rollDices(false);
             pawn.move(steps);
 
-
         }
 
     }
 
-    public static void buyProperty(Player player, int position) {
+    public static void withdraw(int price, int account_balance) {
+        if (account_balance >= price) {
+            account_balance -= price;
+        }
+        else {
+            throw new IllegalStateException("You don't have enough money");
+        }
+    }
+
+    public static void deposit(int price, int account_balance) {
+        account_balance += price;
+    }
+
+    public static void buyProperty(Player player, Property property) {
+        try {
+            player.getProperties().add(property);
+        } catch (Exception e) {
+            // Handle the exception
+            System.out.println("An error occurred: " + e.getMessage());
+        }
     }
 
     public static void buyHouse(Player player) {
@@ -46,4 +65,6 @@ public class PlayerController {
     public static String getStateDescription() {
         return "";
     }
+
+
 }
