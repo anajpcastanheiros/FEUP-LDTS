@@ -56,7 +56,7 @@ public class Player {
         PlayerController.withdraw(price, account_balance);
     }
 
-    public void deposit(){
+    public void deposit(int price){
         PlayerController.deposit(price, account_balance);
     }
 

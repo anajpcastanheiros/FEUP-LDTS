@@ -3,22 +3,19 @@ package Model;
 // Concrete subclasses
 class Start extends Cell {
     private int moneyStart=200;
-    private Player player;
 
     public Start() {
         super();
     }
 
-    public int getMoneyStart(){
-        return moneyStart;
-    }
+    public int getMoneyStart(){return moneyStart;}
 
-    /*
-    public void giveMoney(){
+
+    public void giveMoney(Player player){
         player.deposit(moneyStart);
     }
 
-     */
+
 
     @Override
     public String getDescription() {

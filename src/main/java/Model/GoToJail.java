@@ -1,16 +1,19 @@
 package Model;
 
+import java.io.IOException;
+
 class GoToJail extends Cell {
-    private Player player;
     private boolean jail;
 
     public GoToJail() {
         super();
     }
     
-    public void goToJail(){
-        player.setState(jail);   
+    public void goToJail(Player player) throws IOException {
+        player.setState(jail);
+        player.pawn.showJail();
     }
+
 
     @Override
     public String getDescription() {

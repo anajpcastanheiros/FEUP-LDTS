@@ -7,8 +7,8 @@ import java.io.IOException;
 import java.util.List;
 
 public class PawnView {
-    protected TextColor color;
-    private final Board board;
+    protected static TextColor color;
+    private static Board board;
 
     public PawnView(Board board, TextColor color) {
         this.board = board;
@@ -23,7 +23,7 @@ public class PawnView {
         }
     }
 
-    public void draw(Position position) throws IOException {
+    public static void draw(Position position) throws IOException {
         List<String> drawingMatrix = List.of(" O ", "/|\\", "/ \\");
 
         for (int i=0; i<drawingMatrix.size(); i++){
@@ -31,4 +31,5 @@ public class PawnView {
         }
         System.out.println("Drawing pawn at: (" + position.getX() + ", " + position.getY() + "color:"+ color+")");
     }
+
 }
