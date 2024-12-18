@@ -1,4 +1,4 @@
-package Model;
+package Model.Cell_Manager;
 
 public class CellFactory {
     public Cell createCell(String type, String name, int price, int rent, int housePrice, int hotelPrice) {

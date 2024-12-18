@@ -1,4 +1,4 @@
-package View;
+package View.BoardView;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;

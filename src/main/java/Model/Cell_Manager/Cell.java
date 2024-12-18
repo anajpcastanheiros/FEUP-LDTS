@@ -1,4 +1,6 @@
-package Model;
+package Model.Cell_Manager;
+
+import Model.Player.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -1,10 +1,9 @@
 package Controller;
 
-import Controller.Commands.CommandLogger;
-import Model.Player;
-import Model.Dice;
-import View.Board;
-import View.Display;
+import Controller.CLI_Manager.CLI;
+import Controller.Cell_Manager.CellManager;
+import View.BoardView.Board;
+import View.DisplayView.Display;
 import View.InitializerView;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.screen.Screen;

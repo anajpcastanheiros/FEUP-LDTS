@@ -1,12 +1,11 @@
 package Controller;
 
-import Model.Cell;
+import Model.Cell_Manager.Cell;
 import Model.Pawn;
-import Model.Player;
-import Model.Property;
+import Model.Player.Player;
+import Model.Cell_Manager.Property;
 
 import java.io.IOException;
-import java.util.Map;
 
 public class PlayerController {
     private static int consecutiveRolls = 0;

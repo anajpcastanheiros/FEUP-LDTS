@@ -1,6 +1,6 @@
 package Controller;
 
-import Model.Property;
+import Model.Cell_Manager.Property;
 
 public class PropertyController {
     Property property;

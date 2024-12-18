@@ -1,4 +1,4 @@
-package View;
+package View.BoardView;
 
 import Model.Position;
 import com.googlecode.lanterna.TextColor;

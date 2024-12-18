@@ -1,6 +1,8 @@
-package Model;
+package Model.Cell_Manager;
 
-public class Property extends Cell{
+import Model.Player.Player;
+
+public class Property extends Cell {
     public Player owner = null;
     public final String name;
     public final int price;

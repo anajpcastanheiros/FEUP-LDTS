@@ -1,4 +1,4 @@
-package Model;
+package Model.Cell_Manager;
 
 // Concrete subclasses
 class Start extends Cell {

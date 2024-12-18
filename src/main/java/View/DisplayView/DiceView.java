@@ -1,4 +1,4 @@
-package View;
+package View.DisplayView;
 
 import java.io.IOException;
 

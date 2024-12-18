@@ -1,8 +1,8 @@
-package Controller.Commands;
+package Controller.CLI_Manager;
 
-import Model.Cell;
-import Model.Player;
-import Model.Property;
+import Model.Cell_Manager.Cell;
+import Model.Player.Player;
+import Model.Cell_Manager.Property;
 
 public class BuyHouseCommand implements Command {
     private final Player player;

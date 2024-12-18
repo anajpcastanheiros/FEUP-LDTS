@@ -1,9 +1,8 @@
 package Controller;
 
 import Model.Dice;
-import Model.Pawn;
-import View.DiceView;
-import View.Display;
+import View.DisplayView.DiceView;
+import View.DisplayView.Display;
 
 import java.io.IOException;
 

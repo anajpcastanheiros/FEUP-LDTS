@@ -1,9 +1,9 @@
 package Controller;
 
-import Model.Player;
+import Model.Player.Player;
 import Model.Position;
-import View.Board;
-import View.PawnView;
+import View.BoardView.Board;
+import View.BoardView.PawnView;
 
 import java.io.IOException;
 

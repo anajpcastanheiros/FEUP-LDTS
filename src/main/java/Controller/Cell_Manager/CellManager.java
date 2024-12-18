@@ -1,7 +1,7 @@
-package Controller;
+package Controller.Cell_Manager;
 
-import Model.Cell;
-import Model.CellFactory;
+import Model.Cell_Manager.Cell;
+import Model.Cell_Manager.CellFactory;
 
 public class CellManager {
     Cell cell = new Cell() {

@@ -1,8 +1,8 @@
-package Controller;
-import Controller.Commands.*;
-import Model.Cell;
-import Model.Player;
-import View.Display;
+package Controller.CLI_Manager;
+import Controller.Cell_Manager.CellManager;
+import Model.Cell_Manager.Cell;
+import Model.Player.Player;
+import View.DisplayView.Display;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;

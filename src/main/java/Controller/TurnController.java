@@ -1,7 +1,9 @@
 package Controller;
 
-import Model.Player;
-import View.Display;
+import Controller.CLI_Manager.CLI;
+import Controller.Cell_Manager.CellManager;
+import Model.Player.Player;
+import View.DisplayView.Display;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 

@@ -2,9 +2,8 @@ package Model;
 
 
 import Controller.PawnController;
-import Controller.PlayerController;
+import Model.Player.Player;
 import com.googlecode.lanterna.TextColor;
-import org.w3c.dom.Text;
 
 import java.io.IOException;
 
@@ -12,9 +11,9 @@ public class Pawn{
     int x = 97;
     int y = 44;
     Player player;
-    TextColor color;
+    public TextColor color;
 
-    Pawn(Player player, TextColor color){
+    public Pawn(Player player, TextColor color){
         this.player = player;
         this.color = color;
     }

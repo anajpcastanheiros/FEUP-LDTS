@@ -1,11 +1,12 @@
-package Model;
+package Model.Player;
 
 import Controller.PlayerController;
+import Model.Cell_Manager.Property;
+import Model.Pawn;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 public class Player {
     private final String name;
@@ -68,7 +69,6 @@ public class Player {
     public String buyHouseDescription(boolean success){
         if (success) return "Bought House";
         else return "The cell you are in is not a property";
-
     }
 
     public String buyPropertyDescription(){

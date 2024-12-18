@@ -1,4 +1,4 @@
-package View;
+package View.DisplayView;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;

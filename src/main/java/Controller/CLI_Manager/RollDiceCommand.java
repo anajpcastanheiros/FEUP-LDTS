@@ -1,6 +1,6 @@
-package Controller.Commands;
+package Controller.CLI_Manager;
 
-import Model.Player;
+import Model.Player.Player;
 
 import java.io.IOException;
 

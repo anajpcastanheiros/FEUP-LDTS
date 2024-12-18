@@ -1,4 +1,4 @@
-package Model;
+package Model.Cell_Manager;
 
 class GoToJail extends Cell {
     public GoToJail() {
