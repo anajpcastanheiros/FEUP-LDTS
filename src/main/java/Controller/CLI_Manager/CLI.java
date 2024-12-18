@@ -1,4 +1,5 @@
 package Controller.CLI_Manager;
+
 import Controller.Cell_Manager.CellManager;
 import Model.Cell_Manager.Cell;
 import Model.Cell_Manager.GoToJail;
@@ -11,7 +12,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class CLI {
     private final CommandLogger logger = new CommandLogger();
     private final Display display;
@@ -21,7 +21,7 @@ public class CLI {
 
     private boolean diceRolled = false;
     private int consecutiveRolls = 0;
-    private boolean canBuy;
+    private boolean canBuy = false;
 
     private CellManager cellCTRL;
 
@@ -43,15 +43,25 @@ public class CLI {
 
     void handleOnCell() throws IOException, InterruptedException {
         Cell cell = cellCTRL.getCell();
+        cell.printCells();
         int index = player.position_index;
-        Cell key = cell.getKey(index);
-        if (cell.getCells().get(key) != null){
-            //call command pay rent on current player
-            //cell.getCells().get(key).deposit <--- isto é chamado dentro desse command
+        Cell curcell = cell.getKey(index);
+        if (cell.getCells().get(curcell) != null){
+            canBuy = false;
+            Player playerP = cell.getCells().get(curcell);
+            PayRentCommand pay = new PayRentCommand(player, (Property) cellCTRL.getCell().getKey(index));
+            pay.execute();
+            logger.logCommand(pay);
+            display.showMessage(pay.getDescription(), 1,18);
+
+            ReceiveRentCommand receive = new ReceiveRentCommand((Property) cellCTRL.getCell().getKey(index), playerP);
+            receive.execute();
+            logger.logCommand(receive);
         }
-        if (cell.getKey(player.position_index - 1) instanceof GoToJail) {
+        if (cell.getKey(player.position_index) instanceof GoToJail) {
             processInput("GoJail");
-        } else {
+        } else if (cell.getCells().get(curcell) == null){
+            System.out.println(cell.getCells().get(curcell));
             canBuy = true;
         }
     }
@@ -80,22 +90,24 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        /*if (diceRolled && canBuy) {
+                        System.out.println(diceRolled);
+                        System.out.println(canBuy);
+                        if (diceRolled && canBuy) {
                             processInput("buy -property");
-                        } else {
+                            canBuy = false;
+                        } else if (!diceRolled && canBuy){
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
+                        } else {
+                            display.showMessage("This property already has a owner", 1, 18);
                         }
-
-                         */
-                        processInput("buy -property");
                         break;
 
                     case "roll":
-                        if (/*!diceRolled*/true){ processInput("roll"); diceRolled = true;}
-                        else if (consecutiveRolls < 3 && player.getState()){processInput("roll"); consecutiveRolls++;}
+                        if (!diceRolled) { processInput("roll"); diceRolled = true; handleOnCell();}
+                        else if (consecutiveRolls < 3 && player.getState()) {processInput("roll"); consecutiveRolls++;}
                         else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
-                        handleOnCell();
+
                         break;
 
                     case "buy -house":
@@ -108,6 +120,32 @@ public class CLI {
 
                     case "player -state":
                         processInput("player -state");
+                        break;
+
+                    case "player -balance":
+                        String accountBalance = "Account Balance: " + player.account_balance;
+                        display.showMessage(accountBalance, 1, 18);
+                        break;
+
+                    case "player -properties":
+                        int x = 1;
+                        int y = 18;
+                        display.showMessage("List of properties:", x, y); // Title
+                        int i = 1;
+                        if (player.getProperties() != null) {
+                            for (Property property : player.getProperties()) {
+                                display.showMessage(
+                                        " - Name: " + property.getName() +
+                                                ", Rent: " + property.getRent() +
+                                                ", Houses: " + property.getHouseNumber(),
+                                        x, y + i
+                                );
+                                i++;
+                            }
+                        } else {
+                            display.showMessage(" - No properties yet", 1, 19);
+                        }
+
                         break;
 
                     case "commands":

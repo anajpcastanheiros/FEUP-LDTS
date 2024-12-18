@@ -6,6 +6,7 @@ import Model.Pawn;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Player {
@@ -15,9 +16,9 @@ public class Player {
     public TextColor color;
     public Pawn pawn;
     public int account_balance = 1500;
-    public int price;
 
-    private List<Property> Properties;
+    private List<Property> Properties = new ArrayList<>();
+
 
     private boolean bankrupt = false;
     private boolean jail = false;
@@ -54,12 +55,12 @@ public class Player {
         PlayerController.rollDice(this, pawn);
     }
 
-    public void withdraw(){
-        PlayerController.withdraw(price, account_balance);
+    public void withdraw(int price){
+        PlayerController.withdraw(this, price);
     }
 
     public void deposit(int price){
-        PlayerController.deposit(price, account_balance);
+        PlayerController.deposit(this, price);
     }
 
     public void buyProperty(Property property) {
@@ -85,14 +86,12 @@ public class Player {
 
     public String buyPropertyDescription(boolean success){
         if (success) return "Bought Property";
-        else return "You cannot buy a property not a Property";
+        else return "This cell is not a Property";
     }
 
     public String getStateDescription(){
         return PlayerController.getStateDescription();
     }
-
-
 
     public String getName() {
         return this.name;
@@ -119,6 +118,7 @@ public class Player {
     }
 
     public void setPosition_index(int position) {
+        position = position % 16;
         this.position_index = position;
     }
 }

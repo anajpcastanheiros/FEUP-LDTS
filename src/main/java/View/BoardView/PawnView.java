@@ -15,7 +15,7 @@ public class PawnView {
         this.color = color;
     }
 
-    public void removePawn(Position position) throws IOException {
+    public static void removePawn(Position position) throws IOException {
         List<String> emptyMatrix = List.of("HHH", "HHH", "HHH");
         for (int i=0; i<emptyMatrix.size(); i++){
             board.showMessage(emptyMatrix.get(i), position.getX(), position.getY() + i, TextColor.ANSI.RED);

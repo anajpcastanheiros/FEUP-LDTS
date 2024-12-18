@@ -3,15 +3,25 @@ package Model.Cell_Manager;
 import Model.Player.Player;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public abstract class Cell {
-    Map<Cell, Player> cells;
+    LinkedHashMap<Cell, Player> cells;
 
     // Constructor to initialize the Map
     public Cell() {
-        cells = new HashMap<>();
+        cells = new LinkedHashMap<>();
+    }
+
+    public void printCells() {
+        for (Map.Entry<Cell, Player> entry : cells.entrySet()) {
+            Cell cell = entry.getKey();
+            Player player = entry.getValue();
+
+            String playerName = (player != null) ? player.getName() : "No player";
+            System.out.println("Cell: " + cell.getDescription() + ", Player: " + playerName);
+        }
     }
 
     // Add a cell with an associated player
@@ -27,7 +37,6 @@ public abstract class Cell {
     public Cell getKey(int index) {
         return new ArrayList<>(cells.keySet()).get(index);
     }
-
 
     // Abstract method for description
     public abstract String getDescription();

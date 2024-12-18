@@ -1,6 +1,5 @@
 package Model;
 
-
 import Controller.PawnController;
 import Model.Player.Player;
 import com.googlecode.lanterna.TextColor;

@@ -37,26 +37,22 @@ public class PlayerController {
 
     }
 
-    public static void withdraw(int price, int account_balance) {
-        if (account_balance >= price) {
-            account_balance -= price;
+    public static void withdraw(Player player, int price) {
+        if (player.account_balance >= price) {
+            player.account_balance -= price;
         }
         else {
             throw new IllegalStateException("You don't have enough money");
         }
     }
 
-    public static void deposit(int price, int account_balance) {
-        account_balance += price;
+    public static void deposit(Player player, int price) {
+        player.account_balance += price;
     }
 
     public static void buyProperty(Player player, Property property) {
-        try {
-            player.getProperties().add(property);
-        } catch (Exception e) {
-            // Handle the exception
-            System.out.println("An error occurred: " + e.getMessage());
-        }
+        player.withdraw(property.getRent());
+        player.getProperties().add(property);
     }
 
     public static void buyHouse(Player player, Property property) {

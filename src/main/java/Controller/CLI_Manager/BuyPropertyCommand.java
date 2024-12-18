@@ -16,8 +16,10 @@ public class BuyPropertyCommand implements Command {
     }
 
     public void execute() {
-        if (cell.getKey(player.position_index - 1) instanceof Property property){
+        if (cell.getKey(player.position_index) instanceof Property property){
             player.buyProperty(property);
+            cell.addCell(property, player);
+            System.out.println("Bought the hosue");
             success = true;
         }
         else {

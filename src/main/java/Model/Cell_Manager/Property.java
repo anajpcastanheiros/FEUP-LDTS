@@ -46,6 +46,7 @@ public class Property extends Cell {
     public void setHouseNumber(int houseNumber) {
         this.houseNumber = houseNumber;
     }
+
     public String getName(){
         return name;
     }
