@@ -1,13 +1,11 @@
 package Controller.CLI_Manager;
 
 import Controller.Cell_Manager.CellManager;
-import Model.Cell_Manager.Cell;
-import Model.Cell_Manager.GoToJail;
-import Model.Cell_Manager.Property;
-import Model.Cell_Manager.Start;
+import Model.Cell_Manager.*;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.screen.Screen;
+import com.sun.source.tree.IfTree;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -24,6 +22,7 @@ public class CLI {
     private int consecutiveRolls = 0;
     private boolean canBuy = false;
     private boolean canBuyHouse = false;
+    boolean isproperty = false;
 
     private final CellManager cellCTRL;
 
@@ -39,7 +38,6 @@ public class CLI {
         commands.put("buy -property", new BuyPropertyCommand(player, cellCTRL.getCell()));
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player, cellCTRL.getCell()));
-        commands.put("player -state", new GetPlayerStateCommand(player));
         commands.put("GoJail", new GoJailCommand(player, cellCTRL.getCell()));
     }
 
@@ -51,7 +49,7 @@ public class CLI {
         Cell curcell = cell.getKey(index);
 
         if (curcell instanceof Property){
-
+            isproperty = true;
             if (cell.getCells().get(curcell) != null && cell.getCells().get(curcell) != player){
                 canBuy = false;
                 Player playerP = cell.getCells().get(curcell);
@@ -63,7 +61,6 @@ public class CLI {
 
                 ReceiveRentCommand receive = new ReceiveRentCommand((Property) cellCTRL.getCell().getKey(index), playerP);
                 receive.execute();
-                logger.logCommand(receive);
 
             } else if (cell.getCells().get(curcell) == player) {
                 canBuyHouse = true;
@@ -74,12 +71,17 @@ public class CLI {
             }
         } else if (curcell instanceof GoToJail) {
             processInput("GoJail");
+            isproperty = false;
 
         } else if (curcell instanceof Start start) {
             GetStartMoneyCommand receive = new GetStartMoneyCommand(player, start);
             receive.execute();
             logger.logCommand(receive);
             display.showMessage(receive.getDescription(), 1,18);
+            isproperty = false;
+
+        } else if (curcell instanceof ParkingSpot parking) {
+            isproperty = true;
         }
     }
 
@@ -110,10 +112,6 @@ public class CLI {
                         }
                         return;
 
-                    case "turn -check":
-                        display.showMessage("Turn: "+ player.getName(), 1, 18);
-                        break;
-
                     case "buy -property":
                         if (diceRolled && canBuy) {
                             processInput("buy -property");
@@ -122,12 +120,16 @@ public class CLI {
                         } else if (!diceRolled && canBuy){
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         } else {
-                            display.showMessage("This property already has a owner", 1, 18);
+                            if (!isproperty){
+                                display.showMessage("This cell is not a property", 1 , 18);
+                            } else {
+                                display.showMessage("This property already has a owner", 1, 18);
+                            }
                         }
                         break;
 
                     case "roll":
-                        if (true/*!diceRolled*/&& !player.getState()) { processInput("roll"); diceRolled = true; handleOnCell();}
+                        if (!diceRolled&& !player.getState()) { processInput("roll"); diceRolled = true; handleOnCell();}
                         else if (consecutiveRolls < 3 && player.getState()) {processInput("roll"); consecutiveRolls++;}
                         else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
@@ -143,7 +145,12 @@ public class CLI {
                         break;
 
                     case "player -state":
-                        processInput("player -state");
+                        if (player.getState()){
+                            display.showMessage("In jail", 1 , 18);
+                        } else {
+                            display.showMessage("Free", 1, 18);
+                        }
+
                         break;
 
                     case "player -balance":
@@ -174,13 +181,18 @@ public class CLI {
 
                     case "commands":
                         display.showMessage("Commands:", 1, 18);
-                        display.showMessage("buy -property              buys current ", 1, 19);
-                        display.showMessage("                           property",1,20);
-                        display.showMessage("roll                       rolls the dice", 1, 21);
-                        display.showMessage("buy -house<n>, <name>      buys n houses", 1, 22);
+                        display.showMessage("roll                       rolls the dice", 1, 19);
+                        display.showMessage("buy -property              buys selected", 1, 20);
+                        display.showMessage("                           property",1,21);
+                        display.showMessage("buy -house                 buys house", 1, 22);
                         display.showMessage("                           for the selected ",1,23);
                         display.showMessage("                           property", 1,24);
-                        display.showMessage("quit                       quits game", 1, 25);
+                        display.showMessage("player -balance            checks balance", 1, 26);
+                        display.showMessage("player -state              checks state", 1, 25);
+                        display.showMessage("player -log                checks player log", 1, 27);
+                        display.showMessage("player -properties         lists properties", 1, 28);
+                        display.showMessage("turn -end                  ends turn ", 1, 29);
+                        display.showMessage("quit                       quits game", 1, 30);
                         break;
 
                     case "player -log":

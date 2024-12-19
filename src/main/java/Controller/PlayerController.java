@@ -8,11 +8,6 @@ import Model.Cell_Manager.Property;
 import java.io.IOException;
 
 public class PlayerController {
-    private static Cell cell;
-
-    PlayerController(Cell cell){
-        this.cell = cell;
-    }
 
     public static void rollDice(Player player, Pawn pawn) throws IOException {
         if (player.jailturns > 2) {
@@ -32,11 +27,7 @@ public class PlayerController {
         } else {
             int steps = DiceController.rollDices(false);
             pawn.move(steps);
-
         }
-
-        System.out.println("Is in jail?" + player.consecutive_doubles);
-        System.out.println("Is in jail?" + player.getState());
     }
 
     public static void withdraw(Player player, int price) {
@@ -65,9 +56,5 @@ public class PlayerController {
         }
 
         property.acquireHouse();
-    }
-
-    public static String getStateDescription() {
-        return "";
     }
 }

@@ -101,9 +101,6 @@ public class Player {
         else return "This cell is not a Property";
     }
 
-    public String getStateDescription(){
-        return PlayerController.getStateDescription();
-    }
 
     public String getName() {
         return this.name;
