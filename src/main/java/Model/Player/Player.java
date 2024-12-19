@@ -46,7 +46,6 @@ public class Player {
     public int getPawnY(){
         return pawn.getY();
     }
-
     public List<Property> getProperties() {
         return Properties;
     }

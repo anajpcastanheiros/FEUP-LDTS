@@ -1,5 +1,6 @@
 package Model.Cell_Manager;
 
+import Controller.PropertyController;
 import Model.Player.Player;
 
 public class Property extends Cell {
@@ -10,14 +11,17 @@ public class Property extends Cell {
     private final int housePrice;
     private final int houseRent;
     private int houseNumber;
+    public int x, y;
 
-    Property(String name, int price, int rent, int housePrice, int houseRent){
+    Property(String name, int price, int rent, int housePrice, int houseRent, int x, int y){
         super();
         this.name = name;
         this.price = price;
         this.rent = rent;
         this.housePrice = housePrice;
         this.houseRent = houseRent;
+        this.x = x;
+        this.y = y;
     }
 
     public int getRent() {
@@ -33,6 +37,10 @@ public class Property extends Cell {
 
     public int getHouseNumber() {
         return houseNumber;
+    }
+
+    public void acquireHouse() {
+        PropertyController.acquireHouse(this);
     }
 
     public int getHousePrice() {

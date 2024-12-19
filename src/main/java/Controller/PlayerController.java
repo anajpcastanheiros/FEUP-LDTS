@@ -56,13 +56,8 @@ public class PlayerController {
     }
 
     public static void buyHouse(Player player, Property property) {
-        int num;
-        if (property.getHouseNumber()<5){
-            num = property.getHouseNumber()+1;
-        } else {
-            num = property.getHouseNumber();
-        }
-        property.setHouseNumber(num);
+        property.setHouseNumber(property.getHouseNumber());
+        property.acquireHouse();
     }
 
     public static String getStateDescription() {
