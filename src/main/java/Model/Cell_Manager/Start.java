@@ -3,21 +3,14 @@ package Model.Cell_Manager;
 import Model.Player.Player;
 
 // Concrete subclasses
-class Start extends Cell {
-    private int moneyStart=200;
+public class Start extends Cell {
+    private int money = 200;
 
     public Start() {
         super();
     }
 
-    public int getMoneyStart(){return moneyStart;}
-
-
-    public void giveMoney(Player player){
-        player.deposit(moneyStart);
-    }
-
-
+    public int getMoney(){return money;}
 
     @Override
     public String getDescription() {

@@ -74,13 +74,13 @@ public class Player {
         return pawn.color;
     }
 
-    public void buyHouse(Property property) {
+    public void buyHouse(Property property) throws IOException {
         PlayerController.buyHouse(this, property);
     }
 
     public String buyHouseDescription(boolean success){
         if (success) return "Bought House";
-        else return "The cell you are in is not a property";
+        else return "You already have 5 houses";
     }
 
     public String buyPropertyDescription(boolean success){

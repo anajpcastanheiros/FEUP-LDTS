@@ -6,8 +6,8 @@ import Model.Cell_Manager.CellFactory;
 public class CellManager {
     private static final int cellWidth = 22;
     private static final int cellHeight = 10;
-    private final int x = 97;
-    private final int y = 44;
+    private final int x = 98;
+    private final int y = 41;
 
     Cell cell = new Cell() {
         @Override

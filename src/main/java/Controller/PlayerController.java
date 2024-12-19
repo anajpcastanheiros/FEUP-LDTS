@@ -38,12 +38,7 @@ public class PlayerController {
     }
 
     public static void withdraw(Player player, int price) {
-        if (player.account_balance >= price) {
-            player.account_balance -= price;
-        }
-        else {
-            throw new IllegalStateException("You don't have enough money");
-        }
+        player.account_balance -= price;
     }
 
     public static void deposit(Player player, int price) {
@@ -51,12 +46,22 @@ public class PlayerController {
     }
 
     public static void buyProperty(Player player, Property property) {
-        player.withdraw(property.getRent());
+        if (player.account_balance >= property.price) {
+            player.withdraw(property.price);
+        } else{
+            throw new IllegalStateException("You don't have enough money");
+        }
+
         player.getProperties().add(property);
     }
 
-    public static void buyHouse(Player player, Property property) {
-        property.setHouseNumber(property.getHouseNumber());
+    public static void buyHouse(Player player, Property property) throws IOException {
+        if (player.account_balance >= property.getHousePrice()) {
+            player.withdraw(property.getHousePrice());
+        } else{
+            throw new IllegalStateException("You don't have enough money");
+        }
+
         property.acquireHouse();
     }
 

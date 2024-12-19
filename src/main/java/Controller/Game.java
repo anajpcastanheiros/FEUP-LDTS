@@ -60,7 +60,7 @@ public class Game {
             propCTRL = new PropertyController();
             cellCTRL = new CellManager();
             pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
-            houseCTRL = new HouseController();
+            houseCTRL = new HouseController(board);
 
             turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
 

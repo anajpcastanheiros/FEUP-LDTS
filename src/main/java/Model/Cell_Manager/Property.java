@@ -3,14 +3,16 @@ package Model.Cell_Manager;
 import Controller.PropertyController;
 import Model.Player.Player;
 
+import java.io.IOException;
+
 public class Property extends Cell {
     public Player owner = null;
     public final String name;
     public final int price;
-    private final int rent;
+    private int rent;
     private final int housePrice;
     private final int houseRent;
-    private int houseNumber;
+    private int houseNumber = 0;
     public int x, y;
 
     Property(String name, int price, int rent, int housePrice, int houseRent, int x, int y){
@@ -25,21 +27,22 @@ public class Property extends Cell {
     }
 
     public int getRent() {
-
-        if(houseNumber > 0 && houseNumber != 5){
-            return rent + houseRent * houseNumber;
-        }
-        else if(houseNumber == 5){
-            return rent + houseRent * 6;
-        }
         return rent;
+    }
+
+    public void setRent(int new_rent){
+        rent = new_rent;
+    }
+
+    public int getHouseRent() {
+        return houseRent;
     }
 
     public int getHouseNumber() {
         return houseNumber;
     }
 
-    public void acquireHouse() {
+    public void acquireHouse() throws IOException {
         PropertyController.acquireHouse(this);
     }
 

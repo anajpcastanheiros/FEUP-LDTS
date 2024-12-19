@@ -4,6 +4,7 @@ import Controller.Cell_Manager.CellManager;
 import Model.Cell_Manager.Cell;
 import Model.Cell_Manager.GoToJail;
 import Model.Cell_Manager.Property;
+import Model.Cell_Manager.Start;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.screen.Screen;
@@ -22,8 +23,9 @@ public class CLI {
     private boolean diceRolled = false;
     private int consecutiveRolls = 0;
     private boolean canBuy = false;
+    private boolean canBuyHouse = false;
 
-    private CellManager cellCTRL;
+    private final CellManager cellCTRL;
 
     public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
         this.display = display;
@@ -44,30 +46,44 @@ public class CLI {
     void handleOnCell() throws IOException, InterruptedException {
         Cell cell = cellCTRL.getCell();
         cell.printCells();
+        canBuyHouse = false;
+
         int index = player.position_index;
         Cell curcell = cell.getKey(index);
-        if (cell.getCells().get(curcell) != null){
-            canBuy = false;
-            Player playerP = cell.getCells().get(curcell);
-            PayRentCommand pay = new PayRentCommand(player, (Property) cellCTRL.getCell().getKey(index));
-            pay.execute();
-            logger.logCommand(pay);
-            display.showMessage(pay.getDescription(), 1,18);
 
-            ReceiveRentCommand receive = new ReceiveRentCommand((Property) cellCTRL.getCell().getKey(index), playerP);
+        if (curcell instanceof Property){
+
+            if (cell.getCells().get(curcell) != null && cell.getCells().get(curcell) != player){
+                canBuy = false;
+                Player playerP = cell.getCells().get(curcell);
+                PayRentCommand pay = new PayRentCommand(player, (Property) cellCTRL.getCell().getKey(index));
+                pay.execute();
+                logger.logCommand(pay);
+                display.showMessage(pay.getDescription(), 1,18);
+
+                ReceiveRentCommand receive = new ReceiveRentCommand((Property) cellCTRL.getCell().getKey(index), playerP);
+                receive.execute();
+                logger.logCommand(receive);
+
+            } else if (cell.getCells().get(curcell) == player) {
+                canBuyHouse = true;
+
+            } else if (cell.getCells().get(curcell) == null){
+                System.out.println(cell.getCells().get(curcell));
+                canBuy = true;
+            }
+        } else if (curcell instanceof GoToJail) {
+            processInput("GoJail");
+
+        } else if (curcell instanceof Start start) {
+            GetStartMoneyCommand receive = new GetStartMoneyCommand(player, start);
             receive.execute();
             logger.logCommand(receive);
-        }
-        if (cell.getKey(player.position_index) instanceof GoToJail) {
-            processInput("GoJail");
-        } else if (cell.getCells().get(curcell) == null){
-            System.out.println(cell.getCells().get(curcell));
-            canBuy = true;
+            display.showMessage(receive.getDescription(), 1,18);
         }
     }
 
     public void run() throws IOException {
-
         display.showMessage("Turn: "+ player.getName(), 1, 18);
 
         while (true) {
@@ -95,6 +111,7 @@ public class CLI {
                         if (diceRolled && canBuy) {
                             processInput("buy -property");
                             canBuy = false;
+                            canBuyHouse = true;
                         } else if (!diceRolled && canBuy){
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         } else {
@@ -111,7 +128,7 @@ public class CLI {
                         break;
 
                     case "buy -house":
-                        if (diceRolled) {
+                        if (diceRolled && canBuyHouse) {
                             processInput("buy -house");
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);

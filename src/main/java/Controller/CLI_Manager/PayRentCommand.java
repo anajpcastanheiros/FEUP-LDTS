@@ -9,6 +9,7 @@ import java.io.IOException;
 public class PayRentCommand implements Command {
     Player player;
     Property cell;
+    boolean success;
 
     PayRentCommand(Player player, Property cell){
         this.player = player;
@@ -16,10 +17,17 @@ public class PayRentCommand implements Command {
     }
 
     public void execute() {
+        if (cell.getRent() > player.account_balance) {success = false;}
+        else {success = true;}
         player.withdraw(cell.getRent());
     }
 
     public String getDescription() {
-        return "You payed: " + ((Property) cell).getRent();
+        if (success) {
+            return "You payed: " + cell.getRent();
+        } else {
+            return "You payed the rent but you are in debt";
+        }
     }
+
 }
