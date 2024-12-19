@@ -8,8 +8,6 @@ import Model.Cell_Manager.Property;
 import java.io.IOException;
 
 public class PlayerController {
-    private static int consecutiveRolls = 0;
-    private static int consecutiveDoubles = 0;
     private static Cell cell;
 
     PlayerController(Cell cell){
@@ -17,17 +15,19 @@ public class PlayerController {
     }
 
     public static void rollDice(Player player, Pawn pawn) throws IOException {
-
+        if (player.jailturns > 2) {
+            player.setState(false);
+        }
         if (player.getState()){
-            if (consecutiveRolls != 3){
-                DiceController.rollDices(true);
-                if (DiceController.doubles) {
-                    consecutiveDoubles++;
-                    if (consecutiveDoubles == 3) {
-                        player.setState(false);
-                    }
+            DiceController.rollDices(true);
+            if (DiceController.doubles) {
+                player.setConsecutive_doubles(player.getConsecutive_doubles()+1);
+                if (player.getConsecutive_doubles() == 3) {
+                    System.out.println("3 consecutive doubles");
+                    player.setState(false);
                 }
-                consecutiveRolls++;
+            } else {
+                player.setConsecutive_doubles(0);
             }
         } else {
             int steps = DiceController.rollDices(false);
@@ -35,6 +35,8 @@ public class PlayerController {
 
         }
 
+        System.out.println("Is in jail?" + player.consecutive_doubles);
+        System.out.println("Is in jail?" + player.getState());
     }
 
     public static void withdraw(Player player, int price) {

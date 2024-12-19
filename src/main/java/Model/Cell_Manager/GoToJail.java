@@ -13,6 +13,7 @@ public class GoToJail extends Cell {
     public void goToJail(Player player) throws IOException {
         player.setState(true);
         player.pawn.showJail();
+        player.position_index = 4;
     }
 
 

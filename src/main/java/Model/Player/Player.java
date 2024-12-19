@@ -16,11 +16,11 @@ public class Player {
     public TextColor color;
     public Pawn pawn;
     public int account_balance = 1500;
+    public int consecutive_doubles = 0;
+    public int jailturns;
 
     private List<Property> Properties = new ArrayList<>();
 
-
-    private boolean bankrupt = false;
     private boolean jail = false;
 
     public Player(String name, int ref, TextColor color) {
@@ -30,7 +30,17 @@ public class Player {
         this.pawn = new Pawn(this, color);  // Initialize pawn after color is set
     }
 
+    //doubles
+    public int getConsecutive_doubles() {
+        return consecutive_doubles;
+    }
 
+    public void setConsecutive_doubles(int consecutive_doubles) {
+        this.consecutive_doubles = consecutive_doubles;
+    }
+
+
+    //pawn
     public void setPawnX(int x){
         pawn.setX(x);
     }
@@ -46,6 +56,9 @@ public class Player {
     public int getPawnY(){
         return pawn.getY();
     }
+
+
+    //others
     public List<Property> getProperties() {
         return Properties;
     }
@@ -102,14 +115,6 @@ public class Player {
 
     public void setState(boolean jail) {
         this.jail = jail;
-    }
-
-    public boolean getBankrupt(){
-        return this.bankrupt;
-    }
-
-    public void setBankrupt(boolean bankrupt){
-        this.bankrupt = bankrupt;
     }
 
     public int getPosition_index() {

@@ -14,7 +14,7 @@ public class DiceView {
         if (inJail){
             display.showMessage("      Dice 1: " + i1 + "       |     Dice 2: " + i2 + "       ", 1, 6);
         } else {
-            display.showMessage("      Dice: " + i1, 13, 6);
+            display.showMessage("                  Dice: " + i1, 1, 6);
         }
 
     }

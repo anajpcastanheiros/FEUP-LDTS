@@ -17,8 +17,7 @@ public class PayRentCommand implements Command {
     }
 
     public void execute() {
-        if (cell.getRent() > player.account_balance) {success = false;}
-        else {success = true;}
+        success = cell.getRent() <= player.account_balance;
         player.withdraw(cell.getRent());
     }
 

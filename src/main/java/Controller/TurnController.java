@@ -15,7 +15,6 @@ import java.util.Map;
 
 public class TurnController {
     private final Display display;
-    private final DiceController diceController;
     private final Screen screen;
 
     private final CellManager cellCTRL;
@@ -25,9 +24,8 @@ public class TurnController {
 
     public boolean turn = true;
 
-    TurnController(Display display, Screen screen, DiceController diceController, PropertyController propController, CellManager cellController){
+    TurnController(Display display, Screen screen, CellManager cellController){
         this.display = display;
-        this.diceController = diceController;
         this.screen = screen;
 
         this.cellCTRL = cellController;
@@ -66,13 +64,17 @@ public class TurnController {
                 System.out.println(player.getName() + "'s turn is completed.");
 
 
-                if (player.getBankrupt()){
+                if (player.account_balance < 0){
                     playing = false; // End game loop
                     playerList.remove(i);
                     playerCliMap.remove(player);
                     break;
                 }
 
+            }
+            if (playerList.size()==1){
+                display.showMessage("Player: " + playerList.getFirst().getName(), 1, 18);
+                break;
             }
         }
     }

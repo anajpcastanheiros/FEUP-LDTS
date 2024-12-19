@@ -62,7 +62,7 @@ public class Game {
             pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
             houseCTRL = new HouseController(board);
 
-            turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
+            turnCTRL = new TurnController(display, screen, cellCTRL);
 
 
         } catch (IOException e) {

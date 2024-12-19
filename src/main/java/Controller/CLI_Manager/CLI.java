@@ -45,7 +45,6 @@ public class CLI {
 
     void handleOnCell() throws IOException, InterruptedException {
         Cell cell = cellCTRL.getCell();
-        cell.printCells();
         canBuyHouse = false;
 
         int index = player.position_index;
@@ -59,6 +58,7 @@ public class CLI {
                 PayRentCommand pay = new PayRentCommand(player, (Property) cellCTRL.getCell().getKey(index));
                 pay.execute();
                 logger.logCommand(pay);
+                display.showMessage(" ".repeat(34), 1, 18);
                 display.showMessage(pay.getDescription(), 1,18);
 
                 ReceiveRentCommand receive = new ReceiveRentCommand((Property) cellCTRL.getCell().getKey(index), playerP);
@@ -86,6 +86,11 @@ public class CLI {
     public void run() throws IOException {
         display.showMessage("Turn: "+ player.getName(), 1, 18);
 
+        if (player.jailturns == 3){
+            player.setState(false);
+            player.jailturns = 0;
+        }
+
         while (true) {
             String command = display.getInput(screen);
 
@@ -98,7 +103,11 @@ public class CLI {
 
                     case "turn -end":
                         diceRolled = false;
+                        consecutiveRolls = 0;
                         display.showMessage("Turn ended", 1, 18);
+                        if (player.getState()){
+                            player.jailturns++;
+                        }
                         return;
 
                     case "turn -check":
@@ -106,8 +115,6 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        System.out.println(diceRolled);
-                        System.out.println(canBuy);
                         if (diceRolled && canBuy) {
                             processInput("buy -property");
                             canBuy = false;
@@ -120,7 +127,7 @@ public class CLI {
                         break;
 
                     case "roll":
-                        if (!diceRolled) { processInput("roll"); diceRolled = true; handleOnCell();}
+                        if (true/*!diceRolled*/&& !player.getState()) { processInput("roll"); diceRolled = true; handleOnCell();}
                         else if (consecutiveRolls < 3 && player.getState()) {processInput("roll"); consecutiveRolls++;}
                         else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
@@ -185,7 +192,7 @@ public class CLI {
                         break;
                 }
             } catch (Exception e) {
-                display.showMessage("An error occurred: " + e.getMessage(), 1, 18);
+                display.showMessage(e.getMessage(), 1, 18);
             }
             screen.refresh();
         }

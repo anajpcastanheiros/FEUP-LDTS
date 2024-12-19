@@ -45,6 +45,10 @@ public class Display {
     public void showMessage(String message, int relativeX, int relativeY) throws IOException {
         TextGraphics textGraphics = screen.newTextGraphics();
 
+        int lineLength = width - 2 - relativeX;
+        String blankLine = " ".repeat(Math.max(0, lineLength));
+        textGraphics.putString(x + 1 + relativeX, y + 1 + relativeY, blankLine);
+
         if (relativeX >= 0 && relativeX < width - 2 && relativeY >= 0 && relativeY < height - 2) {
             int maxMessageLength = Math.min(width - 2 - relativeX, message.length());
             String trimmedMessage = message.substring(0, maxMessageLength);

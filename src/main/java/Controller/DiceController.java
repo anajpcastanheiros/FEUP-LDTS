@@ -38,6 +38,7 @@ public class DiceController {
             finalDice1 = dice.random.nextInt(6) + 1;
         }
 
+
         view.displayRoll(finalDice1, finalDice2, inJail);
         return finalDice1;
     }
