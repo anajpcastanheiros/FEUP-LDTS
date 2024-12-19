@@ -15,7 +15,7 @@ public class BuyHouseCommand implements Command {
     }
 
     public void execute() {
-        if (cell.getKey(player.position_index - 1) instanceof Property property){
+        if (cell.getKey(player.position_index) instanceof Property property){
             if (property.getHouseNumber() < 5){
                 property.setHouseNumber(property.getHouseNumber()+1);
             }

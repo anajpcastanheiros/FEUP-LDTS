@@ -34,6 +34,7 @@ public class Game {
     private TurnController turnCTRL;
     private CellManager cellCTRL;
     private PawnController pawnCTRL;
+    private HouseController houseCTRL;
 
     public Game() {
         try {
@@ -59,6 +60,7 @@ public class Game {
             propCTRL = new PropertyController();
             cellCTRL = new CellManager();
             pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
+            houseCTRL = new HouseController();
 
             turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
 
