@@ -22,8 +22,6 @@ public class TurnController {
     List<Player> playerList = new ArrayList<>();
     Map<Player, CLI> playerCliMap = new HashMap<>();
 
-    public boolean turn = true;
-
     TurnController(Display display, Screen screen, CellManager cellController){
         this.display = display;
         this.screen = screen;
@@ -45,38 +43,40 @@ public class TurnController {
     }
 
     void run() throws IOException {
-
         initTurns();
 
         boolean playing = true;
 
-        while (playing){
-            for (int i = 0; i < playerList.size(); i++){
+        while (playing) {
+            for (int i = 0; i < playerList.size(); i++) {
                 Player player = playerList.get(i);
                 CLI cli = playerCliMap.get(player);
 
                 cli.run();
 
-                if (!turn){
-                    continue; // Skip to the next player
-                }
 
-                System.out.println(player.getName() + "'s turn is completed.");
-
-
-                if (player.account_balance < 0){
-                    playing = false; // End game loop
+                if (player.account_balance < 0) {
                     playerList.remove(i);
                     playerCliMap.remove(player);
-                    break;
+                    i--;
                 }
 
-            }
-            if (playerList.size()==1){
-                display.showMessage("Player: " + playerList.getFirst().getName(), 1, 18);
-                break;
+                if (playerList.size() == 1) {
+                    Player winner = playerList.get(0);
+                    display.showMessage("The winner is: " + winner.getName(), 1, 18);
+
+                    try {
+                        Thread.sleep(5000);
+                    } catch (InterruptedException e) {
+                        System.err.println("Error while pausing: " + e.getMessage());
+                    }
+
+                    playing = false;
+                    break;
+                }
             }
         }
     }
+
 }
 

@@ -24,7 +24,7 @@ public class CellManager {
         cell.addCell(factory.createCell("Start", "start", 0, 0, 0, 0, 97, 44), null);
         cell.addCell(factory.createCell("Property", "Asprela", 100, 10, 50, 30, x - cellWidth, y), null);
         cell.addCell(factory.createCell("Property", "Antas", 120, 12, 60, 40, x -2 * cellWidth, y), null);
-        cell.addCell(factory.createCell("Property", "Sra. da Hora", 140, 14, 70, 50, x -3 * cellWidth, y), null);
+        cell.addCell(factory.createCell("Property", "Ramalde", 140, 14, 70, 50, x -3 * cellWidth, y), null);
         cell.addCell(factory.createCell("Jail", "jail", 0, 0, 0, 0, x -4 * cellWidth, y), null);
         cell.addCell(factory.createCell("Property", "Massarelos", 160, 16, 80, 60, x - 4 * cellWidth, y - cellHeight), null);
         cell.addCell(factory.createCell("Property", "Campanhã", 180, 18, 90, 70, x - 4 * cellWidth, y - 2 * cellHeight) , null);

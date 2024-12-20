@@ -104,13 +104,19 @@ public class CLI {
                         return;
 
                     case "turn -end":
-                        diceRolled = false;
-                        consecutiveRolls = 0;
-                        display.showMessage("Turn ended", 1, 18);
-                        if (player.getState()){
-                            player.jailturns++;
+                        if (diceRolled){
+                            diceRolled = false;
+                            consecutiveRolls = 0;
+                            display.showMessage("Turn ended", 1, 18);
+                            if (player.getState()){
+                                player.jailturns++;
+                            }
+                            return;
+                        } else {
+                            display.showMessage("You need to roll dice first", 1, 18);
+                            break;
                         }
-                        return;
+
 
                     case "buy -property":
                         if (diceRolled && canBuy) {
