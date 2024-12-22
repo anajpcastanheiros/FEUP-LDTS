@@ -13,6 +13,7 @@ public class Board {
 
     private final int width;
     private final int height;
+
     public Board(List<String> lines, Screen screen, int width, int height) {
         this.lines = lines;
         this.screen = screen;
@@ -20,7 +21,7 @@ public class Board {
         this.height = height;
     }
 
-    // Method to draw the board with color
+    // Method to draw the board with color based on regions
     public void drawBoardWithColor(TextGraphics graphics) {
         int y = 0;
 
@@ -28,18 +29,37 @@ public class Board {
             for (int x = 0; x < line.length(); x++) {
                 char c = line.charAt(x);
 
-                if (c == 'H') {
-                    graphics.setForegroundColor(TextColor.ANSI.RED);
-                } else if (c == 'O') {
-                    graphics.setForegroundColor(TextColor.ANSI.GREEN);
+                // Determine color based on position
+                boolean isTop = y < height / 4 - 2;
+                boolean isBottom = y >= height * 3 / 4 + 1;
+                boolean isLeft = x < width / 4 - 4;
+                boolean isRight = x >= width * 3 / 4 + 6;
+
+                boolean isTopLeftCorner = isTop && isLeft;
+                boolean isTopRightCorner = isTop && isRight;
+                boolean isBottomLeftCorner = isBottom && isLeft;
+                boolean isBottomRightCorner = isBottom && isRight;
+
+                if (isTopLeftCorner || isTopRightCorner || isBottomLeftCorner || isBottomRightCorner) {
+                    graphics.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT); // Corners (Red)
+                } else if (isTop) {
+                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT); // Top row (Magenta)
+                } else if (isBottom) {
+                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT); // Bottom row (Blue)
+                } else if (isLeft) {
+                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT); // Left column (Yellow)
+                } else if (isRight) {
+                    graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT); // Right column (Green)
                 } else {
-                    graphics.setForegroundColor(TextColor.ANSI.WHITE);
+                    graphics.setForegroundColor(TextColor.ANSI.WHITE); // Default (White)
                 }
 
+                // Draw the character
                 graphics.putString(x, y, String.valueOf(c));
             }
             y++;
         }
+
     }
 
     public void showMessage(String message, int relativeX, int relativeY) throws IOException {
@@ -56,5 +76,13 @@ public class Board {
             textGraphics.putString(1 + relativeX, 1 + relativeY, trimmedMessage);
         }
         screen.refresh();
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getWidth() {
+        return width;
     }
 }
