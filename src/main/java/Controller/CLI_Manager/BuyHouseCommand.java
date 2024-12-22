@@ -17,7 +17,7 @@ public class BuyHouseCommand implements Command {
     }
 
     public void execute() throws IOException {
-        if (cell.getKey(player.position_index) instanceof Property property && property.getHouseNumber()<5 ){
+        if ((cell.getKey(player.position_index) instanceof Property property) && (property.getHouseNumber()<5) ){
             player.buyHouse(property);
             success=true;
         } else {

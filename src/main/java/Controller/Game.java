@@ -74,6 +74,11 @@ public class Game {
 
     public void run() {
         try {
+            //first screen menu
+            /*
+
+             */
+            //main screen
             view.draw();
             cellCTRL.initCells();
             turnCTRL.run();

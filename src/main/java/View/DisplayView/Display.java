@@ -1,5 +1,6 @@
 package View.DisplayView;
 
+import Controller.TurnController;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -70,7 +71,7 @@ public class Display {
         while (true) {
             KeyStroke keyStroke = screen.readInput(); // Read key input
 
-            if (keyStroke.getKeyType() == KeyType.Character) {
+            if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() != 'q') {
 
                 inputBuffer.append(keyStroke.getCharacter());
                 showMessage("Input: " + inputBuffer.toString(), inputColumnStart, inputRow);
@@ -94,9 +95,12 @@ public class Display {
                 showMessage("Input: ", inputColumnStart, inputRow);
 
                 return command;
+            } else if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q') {
+                TurnController.playing = false;
+                return "quit";
             }
 
-        screen.refresh();
+            screen.refresh();
         }
     }
 }

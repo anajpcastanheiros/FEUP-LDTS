@@ -5,6 +5,8 @@ import Controller.Cell_Manager.CellManager;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
@@ -16,6 +18,7 @@ import java.util.Map;
 public class TurnController {
     private final Display display;
     private final Screen screen;
+    public static boolean playing = true;
 
     private final CellManager cellCTRL;
 
@@ -45,15 +48,17 @@ public class TurnController {
     void run() throws IOException {
         initTurns();
 
-        boolean playing = true;
+
 
         while (playing) {
+            System.out.println("while");
             for (int i = 0; i < playerList.size(); i++) {
                 Player player = playerList.get(i);
                 CLI cli = playerCliMap.get(player);
 
-                cli.run();
-
+                if (playing){
+                    cli.run();
+                }
 
                 if (player.account_balance < 0) {
                     playerList.remove(i);

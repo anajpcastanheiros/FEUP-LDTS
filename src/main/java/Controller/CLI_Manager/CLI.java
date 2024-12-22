@@ -1,6 +1,7 @@
 package Controller.CLI_Manager;
 
 import Controller.Cell_Manager.CellManager;
+import Controller.TurnController;
 import Model.Cell_Manager.*;
 import Model.Player.Player;
 import View.DisplayView.Display;
@@ -95,12 +96,12 @@ public class CLI {
 
         while (true) {
             String command = display.getInput(screen);
-
             if (command == null) continue;
             try {
                 switch (command.toLowerCase()) {
                     case "quit":
                         display.showMessage("Exiting the game...", 1, 18);
+                        TurnController.playing = false;
                         return;
 
                     case "turn -end":
@@ -137,7 +138,7 @@ public class CLI {
                     case "roll":
                         if (!diceRolled&& !player.getState()) { processInput("roll"); diceRolled = true; handleOnCell();}
                         else if (consecutiveRolls < 3 && player.getState()) {processInput("roll"); consecutiveRolls++;}
-                        else if (consecutiveRolls == 3) {display.showMessage("You already rolled the dice 3 times", 1, 18);}
+                        else if (consecutiveRolls == 3 ) {diceRolled =true; display.showMessage("You already rolled the dice 3 times", 1, 18);}
                         else { display.showMessage("You already rolled the dice", 1, 18);}
 
                         break;
