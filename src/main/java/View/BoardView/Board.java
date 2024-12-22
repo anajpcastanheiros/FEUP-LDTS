@@ -50,7 +50,19 @@ public class Board {
                 } else if (isRight) {
                     graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT); // Right column (Green)
                 } else {
-                    graphics.setForegroundColor(TextColor.ANSI.WHITE); // Default (White)
+                    if (c == '%') {
+                        graphics.setForegroundColor(TextColor.ANSI.RED);
+                    }
+                    else if (c == '#') {
+                        graphics.setForegroundColor(TextColor.ANSI.RED);
+                    }
+                    else if(c == 'ƒ'){
+                        graphics.setForegroundColor(TextColor.ANSI.YELLOW);
+                    }
+                    else if(c == ''){
+                        graphics.setForegroundColor(TextColor.ANSI.YELLOW);
+                    }
+                    else{graphics.setForegroundColor(TextColor.ANSI.WHITE);}// Default (White) // Default (White)
                 }
 
                 // Draw the character
@@ -60,6 +72,7 @@ public class Board {
         }
 
     }
+
 
     public void showMessage(String message, int relativeX, int relativeY) throws IOException {
         showMessage(message, relativeX, relativeY, TextColor.ANSI.WHITE);
