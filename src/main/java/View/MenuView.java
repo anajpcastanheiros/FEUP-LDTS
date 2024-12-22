@@ -17,28 +17,45 @@ public class MenuView {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.ANSI.WHITE);
 
-        // ASCII art for "MONOPOLY"
-        tg.putString(0, 2, " /$$      /$$                                                   /$$          ");
-        tg.putString(0, 3, "| $$$    /$$$                                                  | $$          ");
-        tg.putString(0, 4, "| $$$$  /$$$$  /$$$$$$  /$$$$$$$   /$$$$$$   /$$$$$$   /$$$$$$ | $$ /$$   /$$");
-        tg.putString(0, 5, "| $$ $$/$$ $$ /$$__  $$| $$__  $$ /$$__  $$ /$$__  $$ /$$__  $$| $$| $$  | $$");
-        tg.putString(0, 6, "| $$  $$$| $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$| $$  | $$");
-        tg.putString(0, 7, "| $$\\  $ | $$| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$| $$  | $$");
-        tg.putString(0, 8, "| $$ \\/  | $$|  $$$$$$/| $$  | $$|  $$$$$$/| $$$$$$$/|  $$$$$$/| $$|  $$$$$$$");
-        tg.putString(0, 9, "|__/     |__/ \\______/ |__/  |__/ \\______/ | $$____/  \\______/ |__/ \\____  $$");
-        tg.putString(0, 10, "                                           | $$                     /$$  | $$");
-        tg.putString(0, 11, "                                           | $$                    |  $$$$$$/ ");
-        tg.putString(0, 12, "                                           |__/                     \\______/  ");
+        // Get the screen's width and height
+        int screenWidth = screen.getTerminalSize().getColumns();
+        int screenHeight = screen.getTerminalSize().getRows();
 
-        // Dynamically display the menu options from the options array
-        int yPosition = 15;
+        // ASCII art for "MONOPOLY"
+        String[] monopolyArt = {
+                " /$$      /$$                                                   /$$          ",
+                "| $$$    /$$$                                                  | $$          ",
+                "| $$$$  /$$$$  /$$$$$$  /$$$$$$$   /$$$$$$   /$$$$$$   /$$$$$$ | $$ /$$   /$$",
+                "| $$ $$/$$ $$ /$$__  $$| $$__  $$ /$$__  $$ /$$__  $$ /$$__  $$| $$| $$  | $$",
+                "| $$  $$$| $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$  \\ $$| $$| $$  | $$",
+                "| $$\\  $ | $$| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$  | $$| $$| $$  | $$",
+                "| $$ \\/  | $$|  $$$$$$/| $$  | $$|  $$$$$$/| $$$$$$$/|  $$$$$$/| $$|  $$$$$$$",
+                "|__/     |__/ \\______/ |__/  |__/ \\______/ | $$____/  \\______/ |__/ \\____  $$",
+                "                                           | $$                     /$$  | $$",
+                "                                           | $$                    |  $$$$$$/ ",
+                "                                           |__/                     \\______/  "
+        };
+
+        // Calculate the starting Y position for the ASCII art
+        int startY = (screenHeight - monopolyArt.length) / 2;
+
+        // Display ASCII art at the center
+        for (int i = 0; i < monopolyArt.length; i++) {
+            tg.putString((screenWidth - monopolyArt[i].length()) / 2, startY + i, monopolyArt[i]);
+        }
+
+        // Calculate the starting Y position for the options
+        int startOptionY = startY + monopolyArt.length + 2; // 2 spaces below the ASCII art
+
+        // Dynamically display the menu options centered
         for (String option : options) {
-            tg.putString(10, yPosition, option);
-            yPosition += 2;  // Move to the next line
+            tg.putString((screenWidth - option.length()) / 2, startOptionY, option);
+            startOptionY += 2;  // Move to the next line
         }
 
         screen.refresh();
     }
+
 
 
 
