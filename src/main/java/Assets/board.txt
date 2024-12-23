@@ -1,51 +1,51 @@
  _____________________________________________________________________________________________________________
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHParkingHHHHHHH|HHHHHHCordoariaHHHHHH|HHHHHHHClérigosHHHHHH|HHHHHHHBoavistaHHHHHH|HHHHHHGo to JailHHHHH|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|███████ PARKING █████|█████ CORDOARIA █████|██████ CLÉRIGOS █████|█████ BOAVISTA ██████|█████ GO TO JAIL ████|
 |---------------------+-----------------------------------------------------------------+---------------------|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::::::::::::::::::::::::--:::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::::::::-*%+::::::::::-++++::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::=*++*%%*:::::::::-++::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::-#%#+++++%%#:::::::::-++=::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::*%%%%%***++#%%=:+-::::::-++-::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::+#%%%%%*+**###+++:::::::::=++-::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::=*%##%#*+--:::::+::::::::::++*=-=::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHCedofeitaHHHHHH|:::::::::::=-::::::::-%##=:-=:::::-+-+::::::::-=:-===::::::::::::|HHHHHFoz do DouroHHHH|
-|---------------------|::::::::::*-+:::::::-##%+=-::=+:::*::--:::::*%:---++-=:::::::::::|---------------------|
-|HHHHHHHHHHHHHHHHHHHHH|:::::-=+=-::-+++=:::-*%#=::::::---=:=+---+%%%%%-====+*+::::::::::|HHHHHHHHHHHHHHHHHHHHH|  
-|HHHHHHHHHHHHHHHHHHHHH|:::::-++-::---%%%%%#*=:=-::-::+-::-::+%%%%%%%%%#*::::-++=::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::-::::=-%%%%%%%%%%%%%#===---++-#%%%%%%%%#+::::::::-++-::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::=%%%%%%%%%%%%%%%+*++**+#%%%%%+-:::::::::::::=+=:::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::+####%%%%%#:*****=*#:::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::::+%%%%%#:::-:::*::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::-%%%%%%-:::=:::#::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::::+%%%%%%=::::-::+%-:::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHCampanhãHHHHHHH|::::::::::::::::::-%%%%%%%+*-::*=:-#%%+::::::::::::::::::::::::::|HHHLeça da PalmeiraHH|
-|---------------------|::::::::::::::::::=+*##++++++++++++++#+::::::::::::::::::::::::::|---------------------|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::**+++++++++*+++++++*-:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::::::#++++++++++**++++++++*:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::==:::::+*++++++++*::::*++++++*:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::-%%++*#++++++++*+:::::-*+++++*:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::-#%%*+++++++*+:::::::++++++++:::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|::::::::::::::=#%+++*#-:::::::::*+++++=::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::-#%*=::::::::::::*%%*%%%%%*-::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHMassarelosHHHHHH|:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|HHHViana do CasteloHH|
+|█████████████████████|                                                                 |█████████████████████|
+|█████████████████████|                                          --                     |█████████████████████|
+|█████████████████████|                          -*%+          -++++                    |█████████████████████|
+|█████████████████████|                       =*++*%%*         -++                      |█████████████████████|
+|█████████████████████|                    -#%#+++++%%#         -++=                    |█████████████████████|
+|█████████████████████|                   *%%%%%***++#%%=:+-      -++-                  |█████████████████████|
+|█████████████████████|                   +#%%%%%*+**###+++         =++-                |█████████████████████|
+|█████████████████████|                    =*%##%#*+--:::::+          ++*=-=            |█████████████████████|
+|██████ CEDOFEITA ████|           =-        -%##=:-=:::::-+-+        -=:-===            |████ FOZ DO DOURO ███|
+|---------------------|          *-+       -##%+=-::=+:::*::--     *%:---++-=           |---------------------|
+|█████████████████████|     -=+=-::-+++=:::-*%#=::::::---=:=+---+%%%%%-====+*+          |█████████████████████|
+|█████████████████████|     -++-::---%%%%%#*=:=-::-::+-::-::+%%%%%%%%%#*    -++=        |█████████████████████|
+|█████████████████████|      -::::=-%%%%%%%%%%%%%#===---++-#%%%%%%%%#+        -++-      |█████████████████████|
+|█████████████████████|             =%%%%%%%%%%%%%%%+*++**+#%%%%%+-             =+=     |█████████████████████|
+|█████████████████████|                  +####%%%%%#:*****=*#                           |█████████████████████|
+|█████████████████████|                      +%%%%%#:::-:::*                            |█████████████████████|
+|█████████████████████|                     -%%%%%%-:::=:::#                            |█████████████████████|
+|█████████████████████|                    +%%%%%%=::::-::+%-                           |█████████████████████|
+|██████ CAMPANHÃ █████|                  -%%%%%%%+*-::*=:-#%%+                          |██ LEÇA DA PALMEIRA █|
+|---------------------|                  =+*##++++++++++++++#+                          |---------------------|
+|█████████████████████|                   **+++++++++*+++++++*-                         |█████████████████████|
+|█████████████████████|                  #++++++++++**++++++++*                         |█████████████████████|
+|█████████████████████|          ==     +*++++++++*    *++++++*                         |█████████████████████|
+|█████████████████████|          -%%++*#++++++++*+     -*+++++*                         |█████████████████████|
+|█████████████████████|           -#%%*+++++++*+       ++++++++                         |█████████████████████|
+|█████████████████████|              =#%+++*#-         *+++++=                          |█████████████████████|
+|█████████████████████|               -#%*=            *%%*%%%%%*-                      |█████████████████████|
+|█████████████████████|                                                                 |█████████████████████|
+|█████ MASSARELOS ████|                                                                 |██ VIANA DO CASTELO █|
 |---------------------+-----------------------------------------------------------------+---------------------|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|HHHHHHHHHHHHHHHHHHHHH|
-|HHHHHHHHJailHHHHHHHHH|HHHHHHHRamaldeHHHHHHH|HHHHHHHHAntasHHHHHHHH|HHHHHHHAsprelaHHHHHHH|HHHHHHHHStartHHHHHHHH|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|█████████████████████|█████████████████████|█████████████████████|█████████████████████|█████████████████████|
+|███████ JAIL ████████|██████ RAMALDE ██████|███████ ANTAS ███████|██████ ASPRELA ██████|███████ START ███████|
  -------------------------------------------------------------------------------------------------------------

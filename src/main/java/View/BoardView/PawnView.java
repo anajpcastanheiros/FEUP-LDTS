@@ -16,12 +16,46 @@ public class PawnView {
     }
 
     public static void removePawn(Position position) throws IOException {
-        List<String> emptyMatrix = List.of("HHH", "HHH", "HHH");
-        for (int i=0; i<emptyMatrix.size(); i++){
-            board.showMessage(emptyMatrix.get(i), position.getX(), position.getY() + i, TextColor.ANSI.RED);
-            //System.out.println("Showed Pawn");
+        List<String> emptyMatrix = List.of("███", "███", "███");
+
+        for (int i = 0; i < emptyMatrix.size(); i++) {
+            for (int j = 0; j < emptyMatrix.get(i).length(); j++) {
+                int x = position.getX() + j; // Current X-coordinate
+                int y = position.getY() + i; // Current Y-coordinate
+
+                // Determine the color based on the position
+                boolean isTop = y < board.getHeight() / 4 - 2;
+                boolean isBottom = y >= board.getHeight() * 3 / 4 + 1;
+                boolean isLeft = x < board.getWidth() / 4 - 4;
+                boolean isRight = x >= board.getWidth() * 3 / 4 + 6;
+
+                boolean isTopLeftCorner = isTop && isLeft;
+                boolean isTopRightCorner = isTop && isRight;
+                boolean isBottomLeftCorner = isBottom && isLeft;
+                boolean isBottomRightCorner = isBottom && isRight;
+
+                TextColor color;
+
+                if (isTopLeftCorner || isTopRightCorner || isBottomLeftCorner || isBottomRightCorner) {
+                    color = TextColor.ANSI.YELLOW_BRIGHT; // Corners
+                } else if (isTop) {
+                    color = TextColor.ANSI.RED_BRIGHT; // Top row
+                } else if (isBottom) {
+                    color = TextColor.ANSI.RED_BRIGHT; // Bottom row
+                } else if (isLeft) {
+                    color = TextColor.ANSI.RED_BRIGHT; // Left column
+                } else if (isRight) {
+                    color = TextColor.ANSI.RED_BRIGHT; // Right column
+                } else {
+                    color = TextColor.ANSI.WHITE; // Default
+                }
+
+                // Fill in the gap with the appropriate color
+                board.showMessage(String.valueOf(emptyMatrix.get(i).charAt(j)), x, y, color);
+            }
         }
     }
+
 
     public static void draw(Position position) throws IOException {
         List<String> drawingMatrix = List.of(" O ", "/|\\", "/ \\");

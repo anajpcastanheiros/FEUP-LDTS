@@ -2,9 +2,11 @@ package Controller;
 
 import Controller.CLI_Manager.CLI;
 import Controller.Cell_Manager.CellManager;
+import Model.MenuModel;
 import View.BoardView.Board;
 import View.DisplayView.Display;
 import View.InitializerView;
+import View.MenuView;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
@@ -74,22 +76,24 @@ public class Game {
 
     public void run() {
         try {
-            //first screen menu
-            /*
+            // Run the menu
+            MenuModel menuModel = new MenuModel();
+            MenuView menuView = new MenuView(screen);
+            MenuController menuController = new MenuController(menuModel, menuView, screen);
+            menuController.runMenu();
 
-             */
-            //main screen
+            // Start the game after the menu
             view.draw();
             cellCTRL.initCells();
             turnCTRL.run();
             screen.refresh();
-
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
             stopScreen();
         }
     }
+
 
     private void stopScreen() {
         try {
