@@ -41,12 +41,30 @@ public class Display {
         textGraphics.putString(x + width - 1, y, " ");
         textGraphics.putString(x, y + height - 1, " ");
         textGraphics.putString(x + width - 1, y + height - 1, " ");
+
+        textGraphics.putString(x+3, 32, "-".repeat(42)); // Top border from x = 2 to x = 43
+        textGraphics.putString(x+3, 36, "-".repeat(42));
+
+        // Draw the top and bottom borders using putString
+        textGraphics.putString(x+3, 39, "-".repeat(42)); // Top border from x = 2 to x = 43
+        textGraphics.putString(x+3, 49, "-".repeat(42)); // Bottom border from x = 2 to x = 43
+
+        // Draw the left and right borders using putString
+        for (int y = 33; y <= 35; y++) {
+            textGraphics.putString(x+2, y, "|"); // Left border
+            textGraphics.putString(x+45, y, "|"); // Right border
+        }
+
+        for (int y = 40; y <= 48; y++) {
+            textGraphics.putString(x+2, y, "|"); // Left border
+            textGraphics.putString(x+45, y, "|"); // Right border
+        }
     }
 
     public void showMessage(String message, int relativeX, int relativeY) throws IOException {
         TextGraphics textGraphics = screen.newTextGraphics();
 
-        int lineLength = width - 2 - relativeX;
+        int lineLength = width - 5 - relativeX;
         String blankLine = " ".repeat(Math.max(0, lineLength));
         textGraphics.putString(x + 1 + relativeX, y + 1 + relativeY, blankLine);
 
@@ -88,8 +106,8 @@ public class Display {
 
                 showMessage(" ".repeat(maxInputWidth), inputColumnStart, inputRow);
 
-                for (int i = 0; i<15; i++){
-                    showMessage(" ".repeat(maxInputWidth), inputColumnStart, inputRow + 2 + i);
+                for (int i = 0; i<14; i++){
+                    showMessage(" ".repeat(maxInputWidth), inputColumnStart, inputRow + i);
                 }
 
                 showMessage("Input: ", inputColumnStart, inputRow);

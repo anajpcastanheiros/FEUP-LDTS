@@ -21,15 +21,17 @@ public class TurnController {
     public static boolean playing = true;
 
     private final CellManager cellCTRL;
+    private final DynamicViewController dynaCTRL;
 
     List<Player> playerList = new ArrayList<>();
     Map<Player, CLI> playerCliMap = new HashMap<>();
 
-    TurnController(Display display, Screen screen, CellManager cellController){
+    TurnController(Display display, Screen screen, CellManager cellController, DynamicViewController dynaCTRL){
         this.display = display;
         this.screen = screen;
 
         this.cellCTRL = cellController;
+        this.dynaCTRL = dynaCTRL;
     }
 
     void initTurns() throws IOException {
@@ -38,7 +40,7 @@ public class TurnController {
             System.out.println("initTurns: "+i);
             Player player = new Player("player" + i, i, colors.get(i-1));
             System.out.println(colors.get(i-1));
-            CLI cli = new CLI(player, display, screen, cellCTRL);
+            CLI cli = new CLI(player, display, screen, cellCTRL, dynaCTRL);
             playerList.add(player);
             playerCliMap.put(player, cli);
             player.showPawn();

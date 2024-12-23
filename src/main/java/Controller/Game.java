@@ -37,6 +37,7 @@ public class Game {
     private CellManager cellCTRL;
     private PawnController pawnCTRL;
     private HouseController houseCTRL;
+    private DynamicViewController dynaCTRL;
 
     public Game() {
         try {
@@ -63,8 +64,9 @@ public class Game {
             cellCTRL = new CellManager();
             pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
             houseCTRL = new HouseController(board);
+            dynaCTRL = new DynamicViewController(display, screen);
 
-            turnCTRL = new TurnController(display, screen, cellCTRL);
+            turnCTRL = new TurnController(display, screen, cellCTRL, dynaCTRL);
 
 
         } catch (IOException e) {

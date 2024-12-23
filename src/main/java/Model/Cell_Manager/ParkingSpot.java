@@ -7,6 +7,6 @@ public class ParkingSpot extends Cell {
 
     @Override
     public String getDescription() {
-        return "This is the Parking Spot.";
+        return "This is the Parking Spot!";
     }
 }

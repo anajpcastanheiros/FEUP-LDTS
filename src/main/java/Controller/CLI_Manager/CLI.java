@@ -1,10 +1,12 @@
 package Controller.CLI_Manager;
 
 import Controller.Cell_Manager.CellManager;
+import Controller.DynamicViewController;
 import Controller.TurnController;
 import Model.Cell_Manager.*;
 import Model.Player.Player;
 import View.DisplayView.Display;
+import View.DisplayView.DynamicView;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
@@ -24,14 +26,19 @@ public class CLI {
     private boolean canBuyHouse = false;
     boolean isproperty = false;
 
-    private final CellManager cellCTRL;
+    private Cell curcell;
 
-    public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
+    private final CellManager cellCTRL;
+    private final DynamicViewController dynaCTRL;
+
+
+    public CLI(Player player, Display display, Screen screen, CellManager cellCTRL, DynamicViewController dynaCTRL) {
         this.display = display;
         this.screen = screen;
         this.player = player;
 
         this.cellCTRL = cellCTRL;
+        this.dynaCTRL = dynaCTRL;
 
         //Initialize all the commands
         this.commands = new HashMap<>();
@@ -46,7 +53,9 @@ public class CLI {
         canBuyHouse = false;
 
         int index = player.position_index;
-        Cell curcell = cell.getKey(index);
+        curcell = cell.getKey(index);
+
+        dynaCTRL.updateVariables(player, curcell, cell.getCells().get(curcell));
 
         if (curcell instanceof Property){
             isproperty = true;
@@ -80,13 +89,18 @@ public class CLI {
             display.showMessage(receive.getDescription(), 1,18);
             isproperty = false;
 
-        } else if (curcell instanceof ParkingSpot parking) {
+        } else if (curcell instanceof ParkingSpot) {
             isproperty = true;
         }
     }
 
     public void run() throws IOException {
-        display.showMessage("Turn: "+ player.getName(), 1, 18);
+        dynaCTRL.updatePlayer(player);
+
+        display.showMessage("Player Info:", 1, 30);
+        display.showMessage("Turn: " + player.getName(), 32, 30);
+        display.showMessage("Board Info:", 1, 37);
+
 
         if (player.jailturns == 3){
             player.setState(false);
@@ -98,10 +112,6 @@ public class CLI {
             if (command == null) continue;
             try {
                 switch (command.toLowerCase()) {
-                    case "quit":
-                        display.showMessage("Exiting the game...", 1, 18);
-                        TurnController.playing = false;
-                        return;
 
                     case "turn -end":
                         if (diceRolled){
@@ -117,10 +127,11 @@ public class CLI {
                             break;
                         }
 
-
                     case "buy -property":
                         if (diceRolled && canBuy) {
                             processInput("buy -property");
+                            dynaCTRL.updatePlayer(player);
+                            dynaCTRL.updateVariables(player, null, player);
                             canBuy = false;
                             canBuyHouse = true;
                         } else if (!diceRolled && canBuy){
@@ -145,23 +156,11 @@ public class CLI {
                     case "buy -house":
                         if (diceRolled && canBuyHouse) {
                             processInput("buy -house");
+                            dynaCTRL.updatePlayer(player);
+                            dynaCTRL.updateVariables(null, curcell, null);
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
                         }
-                        break;
-
-                    case "player -state":
-                        if (player.getState()){
-                            display.showMessage("In jail", 1 , 18);
-                        } else {
-                            display.showMessage("Free", 1, 18);
-                        }
-
-                        break;
-
-                    case "player -balance":
-                        String accountBalance = "Account Balance: " + player.account_balance;
-                        display.showMessage(accountBalance, 1, 18);
                         break;
 
                     case "player -properties":
@@ -182,23 +181,16 @@ public class CLI {
                         } else {
                             display.showMessage(" - No properties yet", 1, 19);
                         }
-
                         break;
 
                     case "commands":
-                        display.showMessage("Commands:", 1, 18);
-                        display.showMessage("roll                       rolls the dice", 1, 19);
-                        display.showMessage("buy -property              buys selected", 1, 20);
-                        display.showMessage("                           property",1,21);
-                        display.showMessage("buy -house                 buys house", 1, 22);
-                        display.showMessage("                           for the selected ",1,23);
-                        display.showMessage("                           property", 1,24);
-                        display.showMessage("player -balance            checks balance", 1, 26);
-                        display.showMessage("player -state              checks state", 1, 25);
-                        display.showMessage("player -log                checks player log", 1, 27);
-                        display.showMessage("player -properties         lists properties", 1, 28);
-                        display.showMessage("turn -end                  ends turn ", 1, 29);
-                        display.showMessage("quit                       quits game", 1, 30);
+                        display.showMessage("Commands:", 1, 17);
+                        display.showMessage("roll                       rolls the dice", 1, 18);
+                        display.showMessage("buy -property              buys property", 1, 20);
+                        display.showMessage("buy -house                 buys house", 1, 21);
+                        display.showMessage("player -log                checks player log", 1, 23);
+                        display.showMessage("player -properties         lists properties", 1, 24);
+                        display.showMessage("turn -end                  ends turn ", 1, 26);
                         break;
 
                     case "player -log":

@@ -64,7 +64,7 @@ public class Property extends Cell {
 
     @Override
     public String getDescription() {
-        return "";
+        return "This is a property!";
     }
 }
 

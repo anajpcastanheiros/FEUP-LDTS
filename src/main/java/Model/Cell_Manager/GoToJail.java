@@ -19,6 +19,6 @@ public class GoToJail extends Cell {
 
     @Override
     public String getDescription() {
-        return "Go directly to Jail. Do not pass Start!";
+        return "Go directly to Jail!";
     }
 }
