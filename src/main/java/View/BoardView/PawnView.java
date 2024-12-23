@@ -37,15 +37,15 @@ public class PawnView {
                 TextColor color;
 
                 if (isTopLeftCorner || isTopRightCorner || isBottomLeftCorner || isBottomRightCorner) {
-                    color = TextColor.ANSI.MAGENTA_BRIGHT; // Corners
+                    color = TextColor.ANSI.YELLOW_BRIGHT; // Corners
                 } else if (isTop) {
-                    color = TextColor.ANSI.YELLOW; // Top row
+                    color = TextColor.ANSI.RED_BRIGHT; // Top row
                 } else if (isBottom) {
-                    color = TextColor.ANSI.YELLOW; // Bottom row
+                    color = TextColor.ANSI.RED_BRIGHT; // Bottom row
                 } else if (isLeft) {
-                    color = TextColor.ANSI.YELLOW; // Left column
+                    color = TextColor.ANSI.RED_BRIGHT; // Left column
                 } else if (isRight) {
-                    color = TextColor.ANSI.YELLOW; // Right column
+                    color = TextColor.ANSI.RED_BRIGHT; // Right column
                 } else {
                     color = TextColor.ANSI.WHITE; // Default
                 }

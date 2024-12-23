@@ -55,6 +55,7 @@ public class Board {
                 }
 
                 // Draw the character
+                // graphics.setBackgroundColor(TextColor.ANSI.WHITE);
                 graphics.putString(x, y, String.valueOf(c));
             }
             y++;

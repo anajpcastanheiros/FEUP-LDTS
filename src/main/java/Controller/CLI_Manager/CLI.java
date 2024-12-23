@@ -6,7 +6,6 @@ import Model.Cell_Manager.*;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.screen.Screen;
-import com.sun.source.tree.IfTree;
 
 import java.io.IOException;
 import java.util.HashMap;
