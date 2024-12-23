@@ -23,6 +23,33 @@ This project was developed by **Ana Castanheiros** (*up202305060*@fe.up.pt), **L
   - **Jail cell** - To exit the jail cell, players must either wait three turns or have the luck to roll doubles three times in a row. During this time, two dice will be displayed for each roll instead of one;
   
   - **Parking Spot** - A neutral cell where nothing happens.
+ 
+### Separating Game Logic, Interface, and Control 
+**Problem in Context**
+As the game's complexity increased, it became apparent that organizing the code in a clear and modular way was essential for maintaining scalability and readability. The responsibilities of managing game data, handling user input, and updating the user interface were becoming intertwined, leading to tightly coupled components. For instance, changes to the user interface could inadvertently affect the game logic, and adding new features often required modifying multiple parts of the codebase. Such an approach risked violating the Single Responsibility Principle (SRP), as individual components were taking on multiple roles instead of focusing on a single, well-defined task.
+
+**The Pattern**
+For us the solution was to apply the **MVC** architectural pattern. This pattern separates the responsibilities of the system into three distinct components:
+
+  - Model: Manages the game state and logic, including the rules and mechanics of Monopoly.
+  - View: Handles the display and presentation of information to the user.
+  - Controller: Processes user input and communicates with the Model and View to update the game.
+
+The MVC pattern was chosen because it enforces a clear separation of concerns, making the codebase more modular, reusable, and easier to test. It also allows changes to one component without affecting the others.
+
+**Implementation**
+The project's main source directory is organized into three distinct subdirectories, each corresponding to one of the elements of the MVC architecture.
+
+uml
+
+**Consequences**
+The use of the MVC architecture in the current design provides the following benefits:
+
+  - Clear Separation of Concerns: Game logic, user interface, and input handling are managed independently, reducing coupling and improving maintainability.
+  - Ease of Testing: The separation of concerns allows each component to be tested independently.
+  - Scalability: Adding new features is more straightforward as each component has one responsibility.
+
+However, the pattern also introduces some complexity by requiring additional components and layers, which can increase the number of classes and interfaces to manage.
     
 ### HANDLING PLAYER COMMANDS IN THE CLI
 
@@ -56,7 +83,7 @@ Some liabilities include:
 
   -Increased Complexity: The pattern introduces more classes and abstractions, which can add complexity to the codebase.
 
-### CREATING SPECIAL CELLS USING A FACTORY METHOD
+### CREATING SPECIAL CELLS
 
 **Problem in Context**
 
@@ -85,6 +112,9 @@ The use of the Factory Method Pattern in the current design essentially allows t
   - Reduction in Code Duplication - Shared initialization logic is centralized in the factory, reducing redundancy.
     
 The drawback is the added complexity of managing a factory class and multiple subclasses, but this is outweighed by the improved maintainability and scalability.
+
+
+
 
 
 
