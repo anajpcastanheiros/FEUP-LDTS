@@ -43,5 +43,4 @@ bin/
 
 .idea/
 .gradle/
-gradlew.bat
-gradlew
+
