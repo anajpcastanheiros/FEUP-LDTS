@@ -17,7 +17,7 @@ public class PawnController {
 
 
 
-    PawnController(Board board, int height, int width){
+    public PawnController(Board board, int height, int width){
         //view = new PawnView(board);
         this.board = board;
         x = width - 13;
