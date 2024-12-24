@@ -113,6 +113,7 @@ Each time a new cell type was added, we needed to modify the game setup code, wh
 To address these issues, we decided to apply **Factory Method** Pattern. This pattern provides an interface for creating objects but allows subclasses to decide which object to instantiate.
 
 **Implementation**
+
 The following figure illustrates the Factory Method pattern’s implementation:
 
 [uml diagram] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/patterns/Factory.png)
@@ -154,16 +155,19 @@ Smell: The entire game logic might reside in one massive loop.
 Solution: Break the game loop into manageable phases (e.g., Player Turn, Transaction Phase, End of Turn).
 
 ### TESTING
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/global.png)
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/global.png)
 
 **Test for Controller**
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/controller.png)
+
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/controller.png)
 
 **Test for Model**
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/model.png)
+
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/model.png)
 
 **Test for View**
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/view.png)
+
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/view.png)
 
 ### SELF-EVALUATION
 - Ana Castanheiros - 33%
