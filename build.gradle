@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'com.t03g04.project'
@@ -11,10 +12,12 @@ repositories {
 }
 
 dependencies {
+    implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.1'
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.1'
-    testImplementation 'org.mockito:mockito-core:5.9.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.mockito:mockito-core:3.7.7'
+
 }
 
 test {
@@ -23,4 +26,11 @@ test {
 
 application {
     mainClass.set("Application")
+}
+
+
+pitest {
+    targetClasses = ['Controller', 'Model', 'View']  // Classes alvo
+    targetTests = ['ControllerTest', 'ModelTest', 'ViewTest']  // Testes correspondente
+    junit5PluginVersion = '1.2.1'  // Caso use JUnit 5
 }
