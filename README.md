@@ -155,19 +155,9 @@ Smell: The entire game logic might reside in one massive loop.
 Solution: Break the game loop into manageable phases (e.g., Player Turn, Transaction Phase, End of Turn).
 
 ### TESTING
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/global.png)
 
-**Test for Controller**
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/ea19acc172c03f7f1d7bb1b77384f422021b7e0a/docs/tests/global.png)
 
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/controller.png)
-
-**Test for Model**
-
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/model.png)
-
-**Test for View**
-
-[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/e82e2d31d18f174d57f1fb270182378587969bfa/docs/tests/view.png)
 
 ### SELF-EVALUATION
 - Ana Castanheiros - 33%
