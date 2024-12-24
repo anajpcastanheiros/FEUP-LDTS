@@ -3,8 +3,6 @@ package Controller.CLI_Manager;
 import Model.Cell_Manager.Property;
 import Model.Player.Player;
 
-import java.io.IOException;
-
 public class ReceiveRentCommand implements Command{
     Player player;
     Property cell;

@@ -3,8 +3,6 @@ package Controller.CLI_Manager;
 import Model.Cell_Manager.Start;
 import Model.Player.Player;
 
-import java.io.IOException;
-
 public class GetStartMoneyCommand implements Command{
     private final Player player;
     private final Start start;

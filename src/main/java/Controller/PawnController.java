@@ -18,11 +18,9 @@ public class PawnController {
 
 
     public PawnController(Board board, int height, int width){
-        this.board = board;
+        PawnController.board = board;
         x = width - 13;
         y = height - 9;
-        System.out.println(x);
-        System.out.println(y);
     }
 
     public static void showSelf(Player player) throws IOException {
@@ -32,7 +30,7 @@ public class PawnController {
         else if (player.ref == 3) {player.setPawnX(99); player.setPawnY(44);}
         else {player.setPawnX(103); player.setPawnY(44);}
         Position pos = new Position(player.getPawnX(), player.getPawnY());
-        view.draw(pos);
+        PawnView.draw(pos);
     }
 
     public static void move(int steps, Player player) throws IOException {
@@ -43,7 +41,7 @@ public class PawnController {
 
         int pos = player.getPosition_index();
         Position position1 = new Position(x ,y);
-        view.removePawn(position1);
+        PawnView.removePawn(position1);
 
         int totalCells = 16;
 
@@ -80,7 +78,7 @@ public class PawnController {
         player.setPawnX(x);
         player.setPawnY(y);
 
-        view.draw(position2);
+        PawnView.draw(position2);
     }
     public static void showJail(Player player) throws IOException {
         Position position1 = new Position(player.getPawnX(), player.getPawnY());

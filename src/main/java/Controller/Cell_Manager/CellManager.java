@@ -6,8 +6,7 @@ import Model.Cell_Manager.CellFactory;
 public class CellManager {
     private static final int cellWidth = 22;
     private static final int cellHeight = 10;
-    private final int x = 98;
-    private final int y = 41;
+
 
     Cell cell = new Cell() {
         @Override
@@ -20,6 +19,8 @@ public class CellManager {
         return cell;
     }
     public void initCells (){
+        final int x = 98;
+        final int y = 41;
         CellFactory factory = new CellFactory();
         cell.addCell(factory.createCell("Start", "start", 0, 0, 0, 0, 97, 44), null);
         cell.addCell(factory.createCell("Property", "Asprela", 100, 10, 50, 30, x - cellWidth, y), null);
