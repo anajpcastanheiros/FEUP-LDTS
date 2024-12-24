@@ -15,7 +15,7 @@ public class ReceiveRentCommand implements Command{
         this.player = player;
     }
 
-    public void execute() throws IOException, InterruptedException {
+    public void execute(){
         player.deposit(cell.getRent());
     }
 

@@ -1,6 +1,5 @@
 package Controller;
 
-import Model.Cell_Manager.Cell;
 import Model.Pawn;
 import Model.Player.Player;
 import Model.Cell_Manager.Property;

@@ -13,7 +13,7 @@ public class GetStartMoneyCommand implements Command{
         this.player = player;
         this.start = start;
     }
-    public void execute() throws IOException, InterruptedException {
+    public void execute(){
         player.deposit(start.getMoney());
     }
 

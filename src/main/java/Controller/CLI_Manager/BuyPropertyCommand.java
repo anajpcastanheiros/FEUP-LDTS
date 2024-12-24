@@ -3,7 +3,6 @@ package Controller.CLI_Manager;
 import Model.Cell_Manager.Cell;
 import Model.Player.Player;
 import Model.Cell_Manager.Property;
-import Model.Player.Player;
 
 public class BuyPropertyCommand implements Command {
     private final Player player;
