@@ -1,7 +1,7 @@
 ## LDTS - Monopoly
 This project draws inspiration from the classic Monopoly board game, aiming to recreate its core mechanics in a simplified, text-based environment. The goal is to accumulate the most wealth and bankrupt other players. Players move around the board, with the purpose of buying properties to increase their rent income from other players.
 
-This project was developed by **Ana Castanheiros** (*up202305060*@fe.up.pt), **Luís Silva** (*up*@fe.up.pt) e **Miguel Sousa** (*up*@fe.up.pt).
+This project was developed by **Ana Castanheiros** (*up202305060*@fe.up.pt), **Luís Silva** (*up202304347*@fe.up.pt) e **Miguel Sousa** (*up202305069*@fe.up.pt).
 
 ### IMPLEMENTED FEATURES
 - **Start Menu** - The game starts with a user-friendly menu where players can choose to start a new game, view the rules, or exit. Navigation is intuitive, using arrow keys to highlight options and the Enter key to select.
@@ -24,11 +24,27 @@ This project was developed by **Ana Castanheiros** (*up202305060*@fe.up.pt), **L
   
   - **Parking Spot** - A neutral cell where nothing happens.
  
+### Illustration
+[menu and rolldice] 
+
+![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/gifs/menu-roll.gif)
+
+[turn end] 
+
+![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/gifs/menu-roll.gif)
+
+[buy property and buy house] 
+
+![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/gifs/turn-end.gif)
+
+ 
 ### Separating Game Logic, Interface, and Control 
 **Problem in Context**
+
 As the game's complexity increased, it became apparent that organizing the code in a clear and modular way was essential for maintaining scalability and readability. The responsibilities of managing game data, handling user input, and updating the user interface were becoming intertwined, leading to tightly coupled components. For instance, changes to the user interface could inadvertently affect the game logic, and adding new features often required modifying multiple parts of the codebase. Such an approach risked violating the Single Responsibility Principle (SRP), as individual components were taking on multiple roles instead of focusing on a single, well-defined task.
 
 **The Pattern**
+
 For us the solution was to apply the **MVC** architectural pattern. This pattern separates the responsibilities of the system into three distinct components:
 
   - Model: Manages the game state and logic, including the rules and mechanics of Monopoly.
@@ -38,11 +54,11 @@ For us the solution was to apply the **MVC** architectural pattern. This pattern
 The MVC pattern was chosen because it enforces a clear separation of concerns, making the codebase more modular, reusable, and easier to test. It also allows changes to one component without affecting the others.
 
 **Implementation**
+
 The project's main source directory is organized into three distinct subdirectories, each corresponding to one of the elements of the MVC architecture.
 
-uml
-
 **Consequences**
+
 The use of the MVC architecture in the current design provides the following benefits:
 
   - Clear Separation of Concerns: Game logic, user interface, and input handling are managed independently, reducing coupling and improving maintainability.
@@ -65,7 +81,8 @@ We applied the **Command** pattern to solve this problem. This pattern encapsula
 
 The following figure shows the Command pattern’s role in the global structure of our game:
 
-uml
+[uml diagram] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/patterns/Command.png)
+
 
 This pattern is essentially applied in the following classes included in this folder:
 
@@ -98,7 +115,7 @@ To address these issues, we decided to apply **Factory Method** Pattern. This pa
 **Implementation**
 The following figure illustrates the Factory Method pattern’s implementation:
 
-uml
+[uml diagram] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/bc9fd931d4b7d503b87695e7f3705553aa95e29e/docs/patterns/Factory.png)
 
 These classes can be found in the following folder:
 - [Cell Manager] [here](https://github.com/FEUP-LDTS-2024/project-t03g04/tree/cd158d0e163c5a25c546b3715f24cc59f5b96949/src/main/java/Model/Cell_Manager)
@@ -113,6 +130,45 @@ The use of the Factory Method Pattern in the current design essentially allows t
     
 The drawback is the added complexity of managing a factory class and multiple subclasses, but this is outweighed by the improved maintainability and scalability.
 
+#### KNOWN CODE SMELLS
+
+**Hardcoding**
+Smell: Hardcoded values such as property costs, rents, and menu options.
+Solution: Store these values in a configuration file (e.g., JSON, XML) or a database. Load the values dynamically at runtime.
+
+**Missing Encapsulation**
+Smell: Public fields or getters/setters exposing internal details of classes.
+Solution: Use private fields and limit the number of public methods. Provide methods that encapsulate behavior, rather than exposing fields.
+
+**Tight Coupling**
+Smell: Classes are tightly coupled, making it difficult to change one without affecting others. For instance:
+The TurnController might directly depend on DiceController, PropertyController, etc.
+Solution: Use dependency injection to reduce coupling and improve testability.
+
+**Lack of Comments and Documentation**
+Smell: Complex logic for rules, like rent calculation or trading, may lack sufficient comments or documentation.
+Solution: Add Javadoc comments for methods and classes. Include inline comments for tricky logic.
+
+**Monolithic Game Loop**
+Smell: The entire game logic might reside in one massive loop.
+Solution: Break the game loop into manageable phases (e.g., Player Turn, Transaction Phase, End of Turn).
+
+### TESTING
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/global.png)
+
+**Test for Controller**
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/controller.png)
+
+**Test for Model**
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/model.png)
+
+**Test for View**
+[tests coverage] ![here](https://github.com/FEUP-LDTS-2024/project-t03g04/blob/c7e11866551d77f9bacd525980ce4bc3d9b6b3bd/docs/tests/view.png)
+
+### SELF-EVALUATION
+- Ana Castanheiros - 33%
+- Luís Silva - 33%
+- Miguel Sousa - 33%
 
 
 
