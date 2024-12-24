@@ -1,6 +1,5 @@
 package Controller;
 
-import Controller.CLI_Manager.CLI;
 import Controller.Cell_Manager.CellManager;
 import Model.MenuModel;
 import View.BoardView.Board;
@@ -25,53 +24,39 @@ public class Game {
     private static final int CLI_WIDTH = 50; // Width of the CLI display
     private static final int HEIGHT = 53; // Height of the terminal
 
-    private Screen screen;
-    private Board board;
-    private Display display;
-    private CLI cli;
-    private InitializerView view;
+    private final Screen screen;
+    private final InitializerView view;
 
-    private DiceController diceCTRL;
-    private PropertyController propCTRL;
-    private TurnController turnCTRL;
-    private CellManager cellCTRL;
-    private PawnController pawnCTRL;
-    private HouseController houseCTRL;
-    private DynamicViewController dynaCTRL;
+    private final TurnController turnCTRL;
+    private final CellManager cellCTRL;
 
-    public Game() {
-        try {
-            // Initialize the screen
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
-            terminalFactory.setInitialTerminalSize(new TerminalSize(BOARD_WIDTH + CLI_WIDTH, HEIGHT)); // Adjust size
-            Terminal terminal = terminalFactory.createTerminal();
-            screen = new TerminalScreen(terminal);
-            screen.startScreen();
+    public Game() throws IOException {
+        // Initialize the screen
+        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
+        terminalFactory.setInitialTerminalSize(new TerminalSize(BOARD_WIDTH + CLI_WIDTH, HEIGHT)); // Adjust size
+        Terminal terminal = terminalFactory.createTerminal();
+        screen = new TerminalScreen(terminal);
+        screen.startScreen();
 
-            // Initialize Board
-            List<String> lines = Files.readAllLines(Paths.get(FILE_PATH));
-            board = new Board(lines, screen, BOARD_WIDTH, HEIGHT);
+        // Initialize Board
+        List<String> lines = Files.readAllLines(Paths.get(FILE_PATH));
+        Board board = new Board(lines, screen, BOARD_WIDTH, HEIGHT);
 
-            // Initialize Display
-            display = new Display(screen, BOARD_WIDTH + 1, 0, CLI_WIDTH - 2, HEIGHT - 2);
+        // Initialize Display
+        Display display = new Display(screen, BOARD_WIDTH + 1, 0, CLI_WIDTH - 2, HEIGHT - 2);
 
-            // Initialize View
-            view = new InitializerView(display, board, screen);
+        // Initialize View
+        view = new InitializerView(display, board, screen);
 
-            // Initialize the singleton classes
-            diceCTRL = new DiceController(display);
-            propCTRL = new PropertyController();
-            cellCTRL = new CellManager();
-            pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
-            houseCTRL = new HouseController(board);
-            dynaCTRL = new DynamicViewController(display, screen);
+        // Initialize the singleton classes
+        cellCTRL = new CellManager();
+        DiceController diceCTRL = new DiceController(display);
+        PropertyController propCTRL = new PropertyController();
+        PawnController pawnCTRL = new PawnController(board, HEIGHT, BOARD_WIDTH);
+        HouseController houseCTRL = new HouseController(board);
+        DynamicViewController dynaCTRL = new DynamicViewController(display, screen);
 
-            turnCTRL = new TurnController(display, screen, cellCTRL, dynaCTRL);
-
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        turnCTRL = new TurnController(display, screen, cellCTRL, dynaCTRL);
     }
 
 
@@ -90,7 +75,7 @@ public class Game {
             turnCTRL.run();
             screen.refresh();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         } finally {
             stopScreen();
         }
@@ -103,7 +88,7 @@ public class Game {
                 screen.stopScreen();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 }

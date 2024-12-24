@@ -6,8 +6,6 @@ import Model.Cell_Manager.Property;
 import Model.Player.Player;
 
 import java.io.IOException;
-import java.util.List;
-import java.util.Map;
 
 public class GoJailCommand implements Command{
     Player player;

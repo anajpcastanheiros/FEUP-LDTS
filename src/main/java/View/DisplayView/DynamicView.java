@@ -49,42 +49,40 @@ public class DynamicView {
         if (player.getState()){
             display.showMessage("You are in Jail",13, 45);
         } else {
-            if (cell instanceof Property prop) {
-                display.showMessage("Property: " + prop.getName(), 3, 39);
+            switch (cell) {
+                case Property prop -> {
+                    display.showMessage("Property: " + prop.getName(), 3, 39);
 
-                if (owner == player) {
-                    display.showMessage("Owner: " + owner.getName(), 29, 39);
-                    display.showMessage("Details:", 3, 42);
-                    display.showMessage("- Price: " + prop.price, 5, 43);
-                    display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
-                    display.showMessage("- House price: " + prop.getHousePrice(), 5, 45);
-                    display.showMessage("- House rent: " + prop.getHouseRent(), 5, 46);
-                } else if (owner == null) {
-                    display.showMessage("Available", 34, 39);
-                    display.showMessage("Details:", 3, 42);
-                    display.showMessage("- Price: " + prop.price ,5, 43);
-                    display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
-                    display.showMessage("- House price: " + prop.getHousePrice(), 5, 45);
-                    display.showMessage("- House rent: " + prop.getHouseRent(), 5, 46);
-                } else {
-                    display.showMessage("Owner: " + owner.getName(), 30, 39);
-                    display.showMessage("Details:", 3, 43);
-                    display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
+                    if (owner == player) {
+                        display.showMessage("Owner: " + owner.getName(), 29, 39);
+                        display.showMessage("Details:", 3, 42);
+                        display.showMessage("- Price: " + prop.price, 5, 43);
+                        display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
+                        display.showMessage("- House price: " + prop.getHousePrice(), 5, 45);
+                        display.showMessage("- House rent: " + prop.getHouseRent(), 5, 46);
+                    } else if (owner == null) {
+                        display.showMessage("Available", 34, 39);
+                        display.showMessage("Details:", 3, 42);
+                        display.showMessage("- Price: " + prop.price, 5, 43);
+                        display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
+                        display.showMessage("- House price: " + prop.getHousePrice(), 5, 45);
+                        display.showMessage("- House rent: " + prop.getHouseRent(), 5, 46);
+                    } else {
+                        display.showMessage("Owner: " + owner.getName(), 30, 39);
+                        display.showMessage("Details:", 3, 43);
+                        display.showMessage("- Current rent: " + prop.getRent(), 5, 44);
+                    }
                 }
-            } else if (cell instanceof GoToJail gojail) {
-                display.showMessage(gojail.getDescription(),13, 43);
-            } else if (cell instanceof Start start) {
-                display.showMessage(start.getDescription(),5, 43);
-            } else if (cell instanceof Jail jail) {
-                display.showMessage(jail.getDescription(),12, 43);
-            } else if (cell instanceof ParkingSpot ps) {
-                display.showMessage(ps.getDescription(),11, 43);
-            } else {
-                display.showMessage("Let's start! Roll the dice to move",15, 43);
-                display.showMessage("          on the board            ",15, 44);
+                case GoToJail gojail -> display.showMessage(gojail.getDescription(), 13, 43);
+                case Start start -> display.showMessage(start.getDescription(), 5, 43);
+                case Jail jail -> display.showMessage(jail.getDescription(), 12, 43);
+                case ParkingSpot ps -> display.showMessage(ps.getDescription(), 11, 43);
+                case null, default -> {
+                    display.showMessage("Let's start! Roll the dice to move", 15, 43);
+                    display.showMessage("          on the board            ", 15, 44);
+                }
             }
         }
-
 
         // Refresh the screen to apply changes
         screen.refresh();

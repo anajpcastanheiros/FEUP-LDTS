@@ -11,8 +11,8 @@ public class PawnView {
     private static Board board;
 
     public PawnView(Board board, TextColor color) {
-        this.board = board;
-        this.color = color;
+        PawnView.board = board;
+        PawnView.color = color;
     }
 
     public static void removePawn(Position position) throws IOException {

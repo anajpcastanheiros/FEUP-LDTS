@@ -14,16 +14,6 @@ public abstract class Cell {
         cells = new LinkedHashMap<>();
     }
 
-    public void printCells() {
-        for (Map.Entry<Cell, Player> entry : cells.entrySet()) {
-            Cell cell = entry.getKey();
-            Player player = entry.getValue();
-
-            String playerName = (player != null) ? player.getName() : "No player";
-            System.out.println("Cell: " + cell.getDescription() + ", Player: " + playerName);
-        }
-    }
-
     // Add a cell with an associated player
     public void addCell(Cell cell, Player player) {
         cells.put(cell, player);

@@ -5,8 +5,6 @@ import Controller.Cell_Manager.CellManager;
 import Model.Player.Player;
 import View.DisplayView.Display;
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
@@ -84,6 +82,5 @@ public class TurnController {
             }
         }
     }
-
 }
 

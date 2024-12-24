@@ -9,11 +9,7 @@ import View.BoardView.PawnView;
 import java.io.IOException;
 
 public class HouseController {
-    private static final int cellWidth = 22;
-    private static final int cellHeight = 10;
     private static Board board;
-    private static int x;
-    private static int y;
 
 
     HouseController(Board board){

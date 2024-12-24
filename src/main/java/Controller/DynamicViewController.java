@@ -10,19 +10,13 @@ import java.io.IOException;
 
 public class DynamicViewController {
     private final DynamicView view;
-    private final Display display;
-    private final Screen screen;
 
     private Cell cell;
     private Player owner;
     private Player player;
 
-    private String player_name;
-    private int rent;
 
     public DynamicViewController(Display display, Screen screen) {
-        this.display = display;
-        this.screen = screen;
         this.view = new DynamicView(display, screen); // Pass the display instance to DynamicView
     }
 
@@ -34,15 +28,15 @@ public class DynamicViewController {
         viewDisplayPlayer();
      }
 
-    public void updateVariables(Player player, Cell celli, Player owneri) throws IOException {
+    public void updateVariables(Player player, Cell cell, Player owner) throws IOException {
         if (player != null) {
             this.player = player;
         }
-        if (celli != null) {
-            this.cell = celli;
+        if (cell != null) {
+            this.cell = cell;
         }
-        if (owneri != null) {
-            this.owner = owneri;
+        if (owner != null) {
+            this.owner = owner;
         }
 
         viewDisplayCell();

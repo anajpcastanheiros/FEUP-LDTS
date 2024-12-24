@@ -50,10 +50,6 @@ public class Property extends Cell {
         return housePrice;
     }
 
-    public void setOwner(Player owner) {
-        this.owner = owner;
-    }
-
     public void setHouseNumber(int houseNumber) {
         this.houseNumber = houseNumber;
     }

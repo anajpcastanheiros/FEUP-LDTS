@@ -56,10 +56,6 @@ public class MenuView {
         screen.refresh();
     }
 
-
-
-
-
     public void clearScreen() throws IOException {
         screen.clear();
         screen.refresh();

@@ -2,11 +2,9 @@ package Controller.CLI_Manager;
 
 import Controller.Cell_Manager.CellManager;
 import Controller.DynamicViewController;
-import Controller.TurnController;
 import Model.Cell_Manager.*;
 import Model.Player.Player;
 import View.DisplayView.Display;
-import View.DisplayView.DynamicView;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;

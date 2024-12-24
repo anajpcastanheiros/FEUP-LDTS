@@ -6,8 +6,8 @@ import Model.Player.Player;
 import java.io.IOException;
 
 public class GetStartMoneyCommand implements Command{
-    private Player player;
-    private Start start;
+    private final Player player;
+    private final Start start;
 
     public GetStartMoneyCommand(Player player, Start start) {
         this.player = player;

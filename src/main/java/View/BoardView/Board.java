@@ -8,8 +8,8 @@ import java.io.IOException;
 import java.util.List;
 
 public class Board {
-    private List<String> lines;
-    private Screen screen;
+    private final List<String> lines;
+    private final Screen screen;
 
     private final int width;
     private final int height;

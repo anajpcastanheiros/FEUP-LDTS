@@ -2,7 +2,6 @@ package View;
 
 import View.BoardView.Board;
 import View.DisplayView.Display;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;

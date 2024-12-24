@@ -19,7 +19,7 @@ public class Player {
     public int consecutive_doubles = 0;
     public int jailturns;
 
-    private List<Property> Properties = new ArrayList<>();
+    private final List<Property> Properties = new ArrayList<>();
 
     private boolean jail = false;
 

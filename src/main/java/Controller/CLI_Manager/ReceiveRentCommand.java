@@ -1,6 +1,5 @@
 package Controller.CLI_Manager;
 
-import Model.Cell_Manager.Cell;
 import Model.Cell_Manager.Property;
 import Model.Player.Player;
 

@@ -92,12 +92,12 @@ public class Display {
             if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() != 'q') {
 
                 inputBuffer.append(keyStroke.getCharacter());
-                showMessage("Input: " + inputBuffer.toString(), inputColumnStart, inputRow);
+                showMessage("Input: " + inputBuffer, inputColumnStart, inputRow);
 
             } else if (keyStroke.getKeyType() == KeyType.Backspace) {
                 if (!inputBuffer.isEmpty()) {
                     inputBuffer.deleteCharAt(inputBuffer.length() - 1);
-                    showMessage("Input: " + inputBuffer.toString() + " ", 1, 15);
+                    showMessage("Input: " + inputBuffer + " ", 1, 15);
                 }
             } else if (keyStroke.getKeyType() == KeyType.Enter) {
 

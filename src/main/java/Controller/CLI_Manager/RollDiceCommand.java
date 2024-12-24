@@ -5,7 +5,7 @@ import Model.Player.Player;
 import java.io.IOException;
 
 public class RollDiceCommand implements Command {
-    private Player player;
+    private final Player player;
 
     public RollDiceCommand(Player player) {
         this.player = player;

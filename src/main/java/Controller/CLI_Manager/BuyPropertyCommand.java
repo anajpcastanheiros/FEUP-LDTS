@@ -6,8 +6,8 @@ import Model.Cell_Manager.Property;
 import Model.Player.Player;
 
 public class BuyPropertyCommand implements Command {
-    private Player player;
-    private Cell cell;
+    private final Player player;
+    private final Cell cell;
     private boolean success;
 
     public BuyPropertyCommand(Player player, Cell cell) {
